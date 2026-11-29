@@ -1,0 +1,1873 @@
+{
+ "format": "tmc-avatar-bundle/v1",
+ "generator": "gs-user-avatar tools/blocky/build_blocky_base.py",
+ "licence": "CC0-1.0",
+ "credit": "Derived from Kenney's Blocky Characters (CC0, https://kenney.nl/assets/blocky-characters); modular split, parts, atlas layers and palettes by TMC (CC0).",
+ "groups": [
+  {
+   "key": "tmc-blocky",
+   "name": "TMC Blocky",
+   "official": true,
+   "appSlug": null
+  }
+ ],
+ "bases": [
+  {
+   "key": "tmc-blocky",
+   "group": "tmc-blocky",
+   "name": "TMC Blocky",
+   "role": "BASE",
+   "rigProfile": "humanoid-blocky-v1",
+   "appSlug": null,
+   "slots": {
+    "head": "allowed",
+    "hair": "allowed",
+    "face": "allowed",
+    "body": "allowed",
+    "skin": "allowed",
+    "clothing": "allowed",
+    "accessories": "allowed",
+    "makeup": "allowed",
+    "animations": "allowed",
+    "emotes": "allowed"
+   },
+   "rig": {
+    "path": "rig/blocky_rig.glb",
+    "sha256": "0b73712028357bc8fc43cd35e65f313b084308f62071d25ce63fbf4c0bbc498c",
+    "bytes": 77848,
+    "sourceUrl": null
+   },
+   "skeleton": [
+    "root",
+    "leg-left",
+    "leg-right",
+    "torso",
+    "arm-left",
+    "arm-right",
+    "head"
+   ],
+   "atlas": {
+    "key": "tmc-blocky-atlas",
+    "base": {
+     "path": "atlas/skin_base.png",
+     "sha256": "7a64551a1cd0b81bb26d4763512f27f10333832711ac0e713665bdc6a33df941",
+     "bytes": 6273,
+     "sourceUrl": null
+    },
+    "layout": {
+     "path": "atlas/layout.json",
+     "sha256": "cc0e761306d55a45ef93de4bb0bc5c310fe01a7dbc3aabe46bffcc584ac48bf0",
+     "bytes": 2827,
+     "sourceUrl": null
+    },
+    "size": 1024
+   },
+   "defaultParts": {
+    "head": "tmc-blocky-head-classic",
+    "hair": "tmc-blocky-hair-short",
+    "body": [
+     "tmc-blocky-torso",
+     "tmc-blocky-arms",
+     "tmc-blocky-legs"
+    ],
+    "clothing": [
+     "tmc-blocky-shirt-plain",
+     "tmc-blocky-pants",
+     "tmc-blocky-shoes"
+    ],
+    "face_decal": [
+     "tmc-blocky-face-neutral"
+    ]
+   },
+   "defaultColours": {
+    "skin": "#e8b88e",
+    "hair": "#3b2a20",
+    "clothing-top": "#3b6bc9",
+    "clothing-bottom": "#27386b",
+    "clothing-feet": "#2a2a2e"
+   },
+   "animSet": {
+    "key": "tmc-blocky-basic",
+    "required": [
+     "idle",
+     "walk",
+     "sprint",
+     "die"
+    ],
+    "optional": [
+     "sit",
+     "drive",
+     "pick-up",
+     "emote-yes",
+     "emote-no"
+    ]
+   },
+   "animOverride": true,
+   "palettes": {
+    "skin": [
+     {
+      "key": "porcelain",
+      "colour": "#f6dcc6"
+     },
+     {
+      "key": "fair",
+      "colour": "#f1c9a5"
+     },
+     {
+      "key": "light",
+      "colour": "#e8b88e"
+     },
+     {
+      "key": "tan",
+      "colour": "#d49a6a"
+     },
+     {
+      "key": "olive",
+      "colour": "#b98557"
+     },
+     {
+      "key": "brown",
+      "colour": "#98643f"
+     },
+     {
+      "key": "deep_brown",
+      "colour": "#6f4528"
+     },
+     {
+      "key": "espresso",
+      "colour": "#4a2d1c"
+     },
+     {
+      "key": "rosy",
+      "colour": "#efb5a5"
+     },
+     {
+      "key": "freckled",
+      "colour": "#e3a981"
+     },
+     {
+      "key": "sage",
+      "colour": "#9fc08f"
+     },
+     {
+      "key": "sky",
+      "colour": "#8fb8d9"
+     }
+    ],
+    "hair": [
+     {
+      "key": "black",
+      "colour": "#1f1b1b"
+     },
+     {
+      "key": "dark_brown",
+      "colour": "#3b2a20"
+     },
+     {
+      "key": "brown",
+      "colour": "#6a4630"
+     },
+     {
+      "key": "auburn",
+      "colour": "#8b3f26"
+     },
+     {
+      "key": "ginger",
+      "colour": "#c2602d"
+     },
+     {
+      "key": "blonde",
+      "colour": "#d9b45a"
+     },
+     {
+      "key": "platinum",
+      "colour": "#e8e0c8"
+     },
+     {
+      "key": "grey",
+      "colour": "#9a9a9a"
+     },
+     {
+      "key": "white",
+      "colour": "#f2f2f2"
+     },
+     {
+      "key": "blue",
+      "colour": "#3d6fd1"
+     },
+     {
+      "key": "pink",
+      "colour": "#e56fa6"
+     },
+     {
+      "key": "green",
+      "colour": "#4fae5a"
+     }
+    ],
+    "clothing": [
+     {
+      "key": "white",
+      "colour": "#f2f2f2"
+     },
+     {
+      "key": "black",
+      "colour": "#2a2a2e"
+     },
+     {
+      "key": "red",
+      "colour": "#c9453b"
+     },
+     {
+      "key": "orange",
+      "colour": "#e08a2e"
+     },
+     {
+      "key": "yellow",
+      "colour": "#e3c53b"
+     },
+     {
+      "key": "green",
+      "colour": "#4a9d5b"
+     },
+     {
+      "key": "teal",
+      "colour": "#2f9c9a"
+     },
+     {
+      "key": "blue",
+      "colour": "#3b6bc9"
+     },
+     {
+      "key": "navy",
+      "colour": "#27386b"
+     },
+     {
+      "key": "purple",
+      "colour": "#7b4bb5"
+     },
+     {
+      "key": "pink",
+      "colour": "#e079a8"
+     },
+     {
+      "key": "brown",
+      "colour": "#7a5230"
+     },
+     {
+      "key": "khaki",
+      "colour": "#b9a57a"
+     },
+     {
+      "key": "grey",
+      "colour": "#7d8087"
+     }
+    ]
+   }
+  }
+ ],
+ "parts": [
+  {
+   "key": "tmc-blocky-torso",
+   "slot": "body",
+   "mode": "REPLACE",
+   "replaces": [
+    "torso"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Blocky torso",
+   "file": {
+    "path": "body/torso.glb",
+    "sha256": "2234e0f09a52569221bb30a6287ce96fae7047abbade070195b86d1686fc2474",
+    "bytes": 3744,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "body"
+   ]
+  },
+  {
+   "key": "tmc-blocky-arms",
+   "slot": "body",
+   "mode": "REPLACE",
+   "replaces": [
+    "arms"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Blocky arms",
+   "file": {
+    "path": "body/arms.glb",
+    "sha256": "fcda2a9350e37f42c078d32d0a59853c72fc3639d1e5568a0b09be4697a475b7",
+    "bytes": 6068,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "body"
+   ]
+  },
+  {
+   "key": "tmc-blocky-legs",
+   "slot": "body",
+   "mode": "REPLACE",
+   "replaces": [
+    "legs"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Blocky legs",
+   "file": {
+    "path": "body/legs.glb",
+    "sha256": "64711c5efd71b5e68e011b678be207eb278226fca4abc7dfd9c05925c2edd8ee",
+    "bytes": 6068,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "body"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-classic",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head classic",
+   "order": 1,
+   "file": {
+    "path": "heads/head_01_classic.glb",
+    "sha256": "6334e01b977c10d9b710c1f716608cae15b6d30fe929d70e0bbd125368f6fcae",
+    "bytes": 3752,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-wide",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head wide",
+   "order": 2,
+   "file": {
+    "path": "heads/head_02_wide.glb",
+    "sha256": "641361d72af5ed2b5f9d6fb0ad2d7a49aa1f6177e3c14bbf7321d1f0f2ae2ad7",
+    "bytes": 3752,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-narrow",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head narrow",
+   "order": 3,
+   "file": {
+    "path": "heads/head_03_narrow.glb",
+    "sha256": "11ab4c95d6c260946c4edb2ab4d6e20ef983dc342dd2ffe71589d039a7617183",
+    "bytes": 3752,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-deep",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head deep",
+   "order": 4,
+   "file": {
+    "path": "heads/head_04_deep.glb",
+    "sha256": "5236dae5aefd6d5c8943111cfc7570892c1505785b9869cfa0df33e3e4e802c7",
+    "bytes": 3752,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-jaw-wide",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head jaw wide",
+   "order": 5,
+   "file": {
+    "path": "heads/head_05_jaw_wide.glb",
+    "sha256": "e06c47e1e2df0cc6c0e6a60d95b3b4658d3f791c83c19896a6113a369d270210",
+    "bytes": 3752,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-jaw-narrow",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head jaw narrow",
+   "order": 6,
+   "file": {
+    "path": "heads/head_06_jaw_narrow.glb",
+    "sha256": "79f059d4b2ca546c30772009b40d38fd67cdd39cfbfb015009e02e7aeadf396b",
+    "bytes": 3756,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-bevel-top",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head bevel top",
+   "order": 7,
+   "file": {
+    "path": "heads/head_07_bevel_top.glb",
+    "sha256": "0a47ed808f34d5516b7f7a69edd13d93865df61e67ac99cad9dbeb104bdbc9ca",
+    "bytes": 4636,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-bevel-both",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head bevel both",
+   "order": 8,
+   "file": {
+    "path": "heads/head_08_bevel_both.glb",
+    "sha256": "75177d036e47a32fa3f89fed90b77812c27a9f0bdd280ee6321d1ffb1a03ee50",
+    "bytes": 5516,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-egg",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head egg",
+   "order": 9,
+   "file": {
+    "path": "heads/head_09_egg.glb",
+    "sha256": "9d442e563862c6e5b38b3dbb34bb54c992befba6ec969504060283148b136bba",
+    "bytes": 5508,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-chin",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head chin",
+   "order": 10,
+   "file": {
+    "path": "heads/head_10_chin.glb",
+    "sha256": "e411aadfbf4ab05df2da24186426e3533a0062b392911a9d01c90f3749cd0508",
+    "bytes": 5072,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-elf",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head elf",
+   "order": 11,
+   "file": {
+    "path": "heads/head_11_elf.glb",
+    "sha256": "863457b734f29c5b8a7ee35593ffc8d5722e81bc714f306f78d9d5a1afe5aa63",
+    "bytes": 6396,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-cat",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head cat",
+   "order": 12,
+   "file": {
+    "path": "heads/head_12_cat.glb",
+    "sha256": "f898d7b9d74d43569cb280513107bc38957ff2e14e0e51396539189531454bff",
+    "bytes": 6392,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-dog",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head dog",
+   "order": 13,
+   "file": {
+    "path": "heads/head_13_dog.glb",
+    "sha256": "6ba46ba698ce6da66100958f3fe8abeff8ad2a31d49adefb37c664b9317a307b",
+    "bytes": 6392,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-robot",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head robot",
+   "order": 14,
+   "file": {
+    "path": "heads/head_14_robot.glb",
+    "sha256": "9e222ab2ab73334b8f5d10079b6c2034647ed81ad974cee9117d498815c2065f",
+    "bytes": 7720,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-nose",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head nose",
+   "order": 15,
+   "file": {
+    "path": "heads/head_15_nose.glb",
+    "sha256": "fbb0de86e41848d083410ca6ede1c136edda4b9a3cc76e2604bf468ed1220ea7",
+    "bytes": 5072,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-horns",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head horns",
+   "order": 16,
+   "file": {
+    "path": "heads/head_16_horns.glb",
+    "sha256": "05274c7d8b4560f3516d008d43a45d0778312e920aae2d082de23ede476d9c4e",
+    "bytes": 9040,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-ears",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head ears",
+   "order": 17,
+   "file": {
+    "path": "heads/head_17_ears.glb",
+    "sha256": "e12469758086951b4c922ba7e0f9fe205d9da053036e793fb449507b850fd6ed",
+    "bytes": 6392,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-cone",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head cone",
+   "order": 18,
+   "file": {
+    "path": "heads/head_18_cone.glb",
+    "sha256": "94831784766b1ea1bb2a6292f1167bcbbe62787f844e34bca9a9982114919bb0",
+    "bytes": 4632,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-pig",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head pig",
+   "order": 19,
+   "file": {
+    "path": "heads/head_19_pig.glb",
+    "sha256": "ffc9e1ee168e89b89ccc276e80fa679f236a6f3d17f1f6e379c9c94a13154008",
+    "bytes": 7716,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-head-tall-cube",
+   "slot": "head",
+   "mode": "REPLACE",
+   "replaces": [
+    "head"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Head tall cube",
+   "order": 20,
+   "file": {
+    "path": "heads/head_20_tall_cube.glb",
+    "sha256": "88523820d2b93475e2d4a44c586d51b8572dd218843811da23157b756ee1f9be",
+    "bytes": 5080,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "head"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-buzz",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair buzz",
+   "order": 1,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_01_buzz.glb",
+    "sha256": "6b48a7e03e1fd435db491011b43132cecab614f2c752bb74242613f03be090d3",
+    "bytes": 3752,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-short",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair short",
+   "order": 2,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_02_short.glb",
+    "sha256": "fe67c8e35005651b1bb37988eb72dd63bba37bb34e284d75271722748103b3a6",
+    "bytes": 3752,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-crew",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair crew",
+   "order": 3,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_03_crew.glb",
+    "sha256": "17711c092222e552b80b680f566b5044641debc9fe65f524ea12d1c49b084d10",
+    "bytes": 3752,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-flat-top",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair flat top",
+   "order": 4,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_04_flat_top.glb",
+    "sha256": "bce377b6b6ead3e7d7fbbec82d83a5da82ecdb0d2a2ac0aba1a1cb2a38f1d223",
+    "bytes": 3756,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-side-part",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair side part",
+   "order": 5,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_05_side_part.glb",
+    "sha256": "948b1b4629ccdbce96e1908a7423f8b9e6e05b64876f97f6d74e623836163bf8",
+    "bytes": 5080,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-long",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair long",
+   "order": 6,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_06_long.glb",
+    "sha256": "cea8856788fcf445aa4d7bbdc721a219b9eb6e4cd43800dd012fe8216da7fbe1",
+    "bytes": 7720,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-bob",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair bob",
+   "order": 7,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_07_bob.glb",
+    "sha256": "051b2de3038e7a3436e7a1913249a1c41e94874ea33cf82b83ba30cc89e72368",
+    "bytes": 7720,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-ponytail",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair ponytail",
+   "order": 8,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_08_ponytail.glb",
+    "sha256": "0c5d369bd7b8518cf35325dea20d07dc3a5f5bf7254f5197ab5434ca54558e6e",
+    "bytes": 6400,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-pigtails",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair pigtails",
+   "order": 9,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_09_pigtails.glb",
+    "sha256": "8e4f3692b8d07f4267ea60e0eb059b1db135d5f87f031a7bd708d5b39c217421",
+    "bytes": 6400,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-bun",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair bun",
+   "order": 10,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_10_bun.glb",
+    "sha256": "531671ee2b8b0bc6017e2e6c2a3404ccae8fe9a3d341412426e76821fea17448",
+    "bytes": 5076,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-mohawk",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair mohawk",
+   "order": 11,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_11_mohawk.glb",
+    "sha256": "603c5463ae309e8dbc808a5789e13752d3a03199c23f98fa4b3a96bc2c2afbb9",
+    "bytes": 3752,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-afro",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair afro",
+   "order": 12,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_12_afro.glb",
+    "sha256": "d7eebc0a2f777d681fbd84e31d4dd7a8ae7fcb0c68909b99ef982795581a5d97",
+    "bytes": 3752,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-spiky",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair spiky",
+   "order": 13,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_13_spiky.glb",
+    "sha256": "8d02a88818a9ea8277ab33987cf933e9db8a10a8aa3920e8eeb82b1702cca4d0",
+    "bytes": 11688,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-curly",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair curly",
+   "order": 14,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_14_curly.glb",
+    "sha256": "c447883e351f593265b7974cdfcf312ac3ac3febbf03dab937d9a423bff49b66",
+    "bytes": 7720,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-mullet",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair mullet",
+   "order": 15,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_15_mullet.glb",
+    "sha256": "780123e89bb744ed3a9d5a8233defccdf29192c7200447701eeb1cbac1d00ae3",
+    "bytes": 5076,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-bowl",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair bowl",
+   "order": 16,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_16_bowl.glb",
+    "sha256": "eb696dc81cb671915f99d37a65f7f5183fa502a92d1f514b5c86949e29512c46",
+    "bytes": 3752,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-topknot",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair topknot",
+   "order": 17,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_17_topknot.glb",
+    "sha256": "45dd9e1a6ee8a300754f12a2c97eaff3950c3229a4ef7f3785a11a3ddfb4a0e1",
+    "bytes": 6400,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-swept",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair swept",
+   "order": 18,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_18_swept.glb",
+    "sha256": "db2cffd231aa268ede66e64aaff171e40ac0f9750724e9655871a1af82f5ed78",
+    "bytes": 6400,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-tufts",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair tufts",
+   "order": 19,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_19_tufts.glb",
+    "sha256": "02f35c83b4dfcb1942fe524600466c1cbfbd09650a3a423c811daef03690473b",
+    "bytes": 6400,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-hair-headband-hair",
+   "slot": "hair",
+   "mode": "REPLACE",
+   "replaces": [
+    "hair"
+   ],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "Hair headband hair",
+   "order": 20,
+   "tint": "hair",
+   "file": {
+    "path": "hair/hair_20_headband_hair.glb",
+    "sha256": "42ed28b10569bd26e5b245b7f6e6018b77e3f0dbfa51b5a4d4f910398eeec894",
+    "bytes": 5084,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "hair"
+   ]
+  },
+  {
+   "key": "tmc-blocky-jacket",
+   "slot": "clothing",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "jacket",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "clothing",
+    "group": "clothing-outer"
+   },
+   "file": {
+    "path": "layers/clothing_jacket.png",
+    "sha256": "48af3d502f43ce9e4a392681cab6df967271a4c03122d2187a4e3068c1106dc4",
+    "bytes": 5019,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "clothing"
+   ]
+  },
+  {
+   "key": "tmc-blocky-pants",
+   "slot": "clothing",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "pants",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "clothing",
+    "group": "clothing-bottom"
+   },
+   "file": {
+    "path": "layers/clothing_pants.png",
+    "sha256": "c05340a705344f08f3cb3a357730b4367dba619267e9fedb7cf0ecdc98c8f072",
+    "bytes": 4541,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "clothing"
+   ]
+  },
+  {
+   "key": "tmc-blocky-shirt-plain",
+   "slot": "clothing",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "shirt plain",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "clothing",
+    "group": "clothing-top"
+   },
+   "file": {
+    "path": "layers/clothing_shirt_plain.png",
+    "sha256": "9fbe1b600f48d017b3f850541cdd245fc9fb9a933b07cd23f0a8c1f03b1157d9",
+    "bytes": 4900,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "clothing"
+   ]
+  },
+  {
+   "key": "tmc-blocky-shirt-striped",
+   "slot": "clothing",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "shirt striped",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "clothing",
+    "group": "clothing-top"
+   },
+   "file": {
+    "path": "layers/clothing_shirt_striped.png",
+    "sha256": "01143c41f31e80e2a7760a62413356a41fad42e541dbd3bdc2fbafbf634c1a34",
+    "bytes": 5070,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "clothing"
+   ]
+  },
+  {
+   "key": "tmc-blocky-shirt-vneck",
+   "slot": "clothing",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "shirt vneck",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "clothing",
+    "group": "clothing-top"
+   },
+   "file": {
+    "path": "layers/clothing_shirt_vneck.png",
+    "sha256": "704340c7cc7d0822f6549c0faf53d805973ea65d69c650fc63faa4142cffccc3",
+    "bytes": 5078,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "clothing"
+   ]
+  },
+  {
+   "key": "tmc-blocky-shoes",
+   "slot": "clothing",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "shoes",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "clothing",
+    "group": "clothing-feet"
+   },
+   "file": {
+    "path": "layers/clothing_shoes.png",
+    "sha256": "259219ca70337b5578b7d06b905c3c5b709bc889ad8cb09949aaa619d720c091",
+    "bytes": 4222,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "clothing"
+   ]
+  },
+  {
+   "key": "tmc-blocky-shorts",
+   "slot": "clothing",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "shorts",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "clothing",
+    "group": "clothing-bottom"
+   },
+   "file": {
+    "path": "layers/clothing_shorts.png",
+    "sha256": "2a3002974220c4c226f659a3a3e24343a2073dc828839123994b8cafce4ade55",
+    "bytes": 4557,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "clothing"
+   ]
+  },
+  {
+   "key": "tmc-blocky-face-angry",
+   "slot": "face_decal",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "face angry",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "none",
+    "group": "face"
+   },
+   "file": {
+    "path": "layers/face_angry.png",
+    "sha256": "f2e6857c794a1f852f0287a47802ac92b56eed7eb544a24ad24ab3d160bf45c7",
+    "bytes": 4417,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "face_decal"
+   ]
+  },
+  {
+   "key": "tmc-blocky-face-happy",
+   "slot": "face_decal",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "face happy",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "none",
+    "group": "face"
+   },
+   "file": {
+    "path": "layers/face_happy.png",
+    "sha256": "d6725b8f7d5e7ae24fb33d28c5d928af9fd6e8d53d94f89b8f5ea56228707803",
+    "bytes": 4389,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "face_decal"
+   ]
+  },
+  {
+   "key": "tmc-blocky-face-lashes",
+   "slot": "face_decal",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "face lashes",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "none",
+    "group": "face"
+   },
+   "file": {
+    "path": "layers/face_lashes.png",
+    "sha256": "3f208cdb34bff5228303d307483ebde0e3401ccbb1df1ed135bee2455150fba8",
+    "bytes": 4356,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "face_decal"
+   ]
+  },
+  {
+   "key": "tmc-blocky-face-neutral",
+   "slot": "face_decal",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "face neutral",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "none",
+    "group": "face"
+   },
+   "file": {
+    "path": "layers/face_neutral.png",
+    "sha256": "c93362111f3a70af1feaf5b6ae56494ffe1b3c5f8087c4b62b85e60407ac6b5d",
+    "bytes": 4221,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "face_decal"
+   ]
+  },
+  {
+   "key": "tmc-blocky-face-sleepy",
+   "slot": "face_decal",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "face sleepy",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "none",
+    "group": "face"
+   },
+   "file": {
+    "path": "layers/face_sleepy.png",
+    "sha256": "552195fe5587f8d76d4f10dbb5e917f6b4f9551104ca24ab7ff476de66f2192f",
+    "bytes": 4206,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "face_decal"
+   ]
+  },
+  {
+   "key": "tmc-blocky-face-smile",
+   "slot": "face_decal",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "face smile",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "none",
+    "group": "face"
+   },
+   "file": {
+    "path": "layers/face_smile.png",
+    "sha256": "5390456b3db9261a9bf41347a38ab5d2e237f098357a6c9dc06dc9414bc1a29d",
+    "bytes": 4316,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "face_decal"
+   ]
+  },
+  {
+   "key": "tmc-blocky-face-surprised",
+   "slot": "face_decal",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "face surprised",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "none",
+    "group": "face"
+   },
+   "file": {
+    "path": "layers/face_surprised.png",
+    "sha256": "3b95e91394800b0880c30b073389e058a39d787f8d8b74b56e1ff5ca0c34c672",
+    "bytes": 4356,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "face_decal"
+   ]
+  },
+  {
+   "key": "tmc-blocky-face-wide-grin",
+   "slot": "face_decal",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "face wide grin",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "none",
+    "group": "face"
+   },
+   "file": {
+    "path": "layers/face_wide_grin.png",
+    "sha256": "eaaf6fe2eaf4d9ff4e141056b137a6dfe45a281947d46c7c46c404a9347b6c7e",
+    "bytes": 4351,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "face_decal"
+   ]
+  },
+  {
+   "key": "tmc-blocky-makeup-blush",
+   "slot": "face_decal",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "makeup blush",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "none",
+    "group": "face"
+   },
+   "file": {
+    "path": "layers/makeup_blush.png",
+    "sha256": "391052648c17e69c0db9ae717fccb29addeaf9501a338890d15c3e789219c952",
+    "bytes": 4269,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "face_decal"
+   ]
+  },
+  {
+   "key": "tmc-blocky-makeup-lips",
+   "slot": "face_decal",
+   "mode": "TEXTURE_LAYER",
+   "replaces": [],
+   "fitsProfiles": [
+    "humanoid-blocky-v1"
+   ],
+   "name": "makeup lips",
+   "layer": {
+    "atlas": "tmc-blocky-atlas",
+    "blend": "over",
+    "tint": "none",
+    "group": "face"
+   },
+   "file": {
+    "path": "layers/makeup_lips.png",
+    "sha256": "bb2843746340bfee175d3d75a13510e66f92b4d57054dd10eb0b6ff7fec65dbc",
+    "bytes": 4188,
+    "sourceUrl": null
+   },
+   "free": true,
+   "tags": [
+    "default",
+    "face_decal"
+   ]
+  }
+ ],
+ "actionSets": [
+  {
+   "key": "tmc-blocky-basic",
+   "base": "tmc-blocky",
+   "rigProfile": "humanoid-blocky-v1",
+   "clips": [
+    "idle",
+    "walk",
+    "sprint",
+    "sit",
+    "drive",
+    "die",
+    "pick-up",
+    "emote-yes",
+    "emote-no",
+    "holding-right",
+    "holding-left",
+    "holding-both",
+    "holding-right-shoot",
+    "holding-left-shoot",
+    "holding-both-shoot",
+    "attack-melee-right",
+    "attack-melee-left",
+    "attack-kick-right",
+    "attack-kick-left",
+    "interact-right",
+    "interact-left",
+    "wheelchair-sit",
+    "wheelchair-move-forward",
+    "wheelchair-move-back",
+    "wheelchair-move-left",
+    "wheelchair-move-right"
+   ],
+   "families": {
+    "idle": [
+     "idle"
+    ],
+    "walk": [
+     "walk"
+    ],
+    "run": [
+     "sprint"
+    ],
+    "death": [
+     "die"
+    ],
+    "sit": [
+     "sit"
+    ],
+    "drive": [
+     "drive"
+    ],
+    "interact": [
+     "pick-up",
+     "interact-left",
+     "interact-right"
+    ],
+    "emote": [
+     "emote-yes",
+     "emote-no"
+    ],
+    "hold": [
+     "holding-right",
+     "holding-left",
+     "holding-both"
+    ],
+    "shoot": [
+     "holding-right-shoot",
+     "holding-left-shoot",
+     "holding-both-shoot"
+    ],
+    "melee": [
+     "attack-melee-right",
+     "attack-melee-left",
+     "attack-kick-right",
+     "attack-kick-left"
+    ]
+   },
+   "missingFamilies": [
+    "jump",
+    "fall",
+    "land",
+    "crouch",
+    "crawl"
+   ],
+   "file": {
+    "path": "rig/blocky_rig.glb",
+    "sha256": "0b73712028357bc8fc43cd35e65f313b084308f62071d25ce63fbf4c0bbc498c",
+    "bytes": 77848,
+    "sourceUrl": null
+   }
+  }
+ ],
+ "teamSlots": [],
+ "rules": []
+}
