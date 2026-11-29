@@ -2,16 +2,23 @@ class_name GSAvatarBasePart
 extends RefCounted
 
 ## One cosmetic part that fits rig profiles: ATTACH is rigid on a bone (today's wearables), REPLACE is a skinned
-## mesh that hides the base's matching meshes ([member replaces]). Data only; [GSAvatarAssembler] builds it.
+## mesh that hides the base's matching meshes ([member replaces]), TEXTURE_LAYER is a PNG on the body UV (shirt, pants,
+## jacket, shoes) and DECAL a PNG on the face (face_decal); both are composited by [GSAvatarAtlas]. Empty
+## [member fits_profiles] fits any humanoid. Data only; [GSAvatarAssembler] builds it.
 
 const ATTACH := &"ATTACH"
 const REPLACE := &"REPLACE"
+const TEXTURE_LAYER := &"TEXTURE_LAYER"
+const DECAL := &"DECAL"
+## The slots a TEXTURE_LAYER part may take, bottom layer first.
+const LAYER_SLOTS: Array[String] = ["shirt", "pants", "jacket", "shoes"]
 
 ## Part slot to the base slot whose policy governs it. Today's seven wearable slots are accessories.
 const POLICY_SLOT := {
 	"head": "head", "hair": "hair", "body": "body", "face": "face", "face_decal": "makeup",
 	"shoulder": "accessories", "front": "accessories", "hat": "accessories", "neck": "accessories",
 	"back": "accessories", "waist": "accessories", "hand_right": "accessories", "hand_left": "accessories",
+	"shirt": "clothing", "pants": "clothing", "jacket": "clothing", "shoes": "clothing",
 }
 
 ## The bone an ATTACH part hangs from when it names none: [constant GSAvatarWearables.SLOT_BONES], plus the new slots.
@@ -31,7 +38,7 @@ var bone: String = ""
 ## ATTACH only: [method GSAvatarWearables.clamp_offset]'s dictionary.
 var offset: Dictionary = {}
 var app_id: String = ""
-## The model file: [code]{contentId, sha256}[/code].
+## The part file ([method GSAvatarLook.read_file]): [code]{contentId, sha256, url, size, path}[/code].
 var content: Dictionary = {}
 
 
@@ -52,8 +59,12 @@ static func from_dict(d: Variant) -> GSResult:
 	if not is_slot(out.slot):
 		return GSResult.fail(GSError.CODE_PARSE, "avatar part %s has unknown slot %s" % [out.key, out.slot.substr(0, 32)])
 	out.mode = StringName(str(src.get("mode", "ATTACH")).to_upper())
-	if out.mode != ATTACH and out.mode != REPLACE:
-		return GSResult.fail(GSError.CODE_PARSE, "avatar part %s mode is not ATTACH or REPLACE" % out.key)
+	if not [ATTACH, REPLACE, TEXTURE_LAYER, DECAL].has(out.mode):
+		return GSResult.fail(GSError.CODE_PARSE, "avatar part %s mode is not ATTACH, REPLACE, TEXTURE_LAYER or DECAL" % out.key)
+	if out.mode == TEXTURE_LAYER and not LAYER_SLOTS.has(out.slot):
+		return GSResult.fail(GSError.CODE_INVALID, "TEXTURE_LAYER part %s is not for a clothing layer slot" % out.key)
+	if out.mode == DECAL and out.slot != "face_decal":
+		return GSResult.fail(GSError.CODE_INVALID, "DECAL part %s is not for face_decal" % out.key)
 	for field: String in ["replaces", "fitsProfiles"]:
 		var raw: Variant = src.get(field, [])
 		if not raw is Array:
@@ -67,14 +78,12 @@ static func from_dict(d: Variant) -> GSResult:
 				out.fits_profiles.append(v)
 	if out.mode == REPLACE and out.replaces.is_empty():
 		return GSResult.fail(GSError.CODE_INVALID, "REPLACE part %s replaces nothing" % out.key)
-	if out.fits_profiles.is_empty():
-		return GSResult.fail(GSError.CODE_INVALID, "avatar part %s fits no rig profile" % out.key)
 	out.bone = str(src.get("bone", ""))
-	if out.bone != "" and not bones_for(out.slot).has(out.bone):
+	if out.mode == ATTACH and out.bone != "" and not bones_for(out.slot).has(out.bone):
 		return GSResult.fail(GSError.CODE_INVALID, "avatar part %s may not hang from bone %s" % [out.key, out.bone.substr(0, 32)])
 	out.offset = GSAvatarWearables.clamp_offset(src.get("offset", {}))
 	out.app_id = "" if src.get("appId") == null else str(src.get("appId"))
-	out.content = {"contentId": str(src.get("contentId", "")), "sha256": str(src.get("sha256", ""))}
+	out.content = GSAvatarLook.read_file(src)
 	return GSResult.success(out)
 
 
@@ -93,8 +102,14 @@ func attach_bone() -> String:
 	return str(list[0]) if not list.is_empty() else "Hips"
 
 
+## Whether the part fits [param profile]; no listed profile fits any humanoid.
 func fits(profile: String) -> bool:
-	return fits_profiles.has(profile)
+	return fits_profiles.is_empty() or fits_profiles.has(profile)
+
+
+## Whether the part is painted into the atlas rather than drawn as a mesh.
+func is_layer() -> bool:
+	return mode == TEXTURE_LAYER or mode == DECAL
 
 
 ## The base slot whose policy governs this part.

@@ -136,13 +136,17 @@ static func mesh_hash(r: Resolved) -> String:
 	cols.sort()
 	var decals := PackedStringArray()
 	for d: Dictionary in r.decals:
-		decals.append("%s=%s" % [d["slot"], d["id"]])
+		decals.append("%s=%s=%s" % [d["slot"], d["key"], "" if d.get("colour") == null else (d["colour"] as Color).to_html(false)])
 	var text := "%s|%s|%s|%s|%s" % [r.base.key, r.base.content.get("sha256", ""), ",".join(parts), ",".join(cols), ",".join(decals)]
 	return text.sha256_text()
 
 
 ## Wears [param key] in [param slot] if the part exists, fits the base's rig and the game allows it; else notes why.
-func _wear(out: Resolved, slot: String, key: String, by_member: bool) -> void:
+func _wear(out: Resolved, slot: String, key: Variant, by_member: bool) -> void:
+	if key == null:
+		# The member (or a rule) wears nothing here.
+		var _gone := out.parts.erase(slot)
+		return
 	var part := bundle.part(key)
 	var why := ""
 	if part == null:

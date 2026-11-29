@@ -17,6 +17,8 @@ const _CONTENT_ID := "^(avatar|action|wearable)/[1-9][0-9]{0,9}/[1-9][0-9]{0,9}$
 ## says, so a hostile upload or mirror is stopped here (external URIs, unknown extensions, counts
 ## that cost minutes or gigabytes).
 const MAX_JSON_BYTES := 4 * 1024 * 1024
+## Widest a clothing layer or decal PNG may be.
+const MAX_LAYER_PIXELS := 2048
 const MAX_NODES := 4096
 const MAX_MESHES := 1024
 const MAX_ACCESSORS := 8192
@@ -138,6 +140,33 @@ func load_scene(content_id: String, sha256: String = "") -> GSResult:
 		extra.get_parent().remove_child(extra)
 		extra.free()
 	return GSResult.success(scene)
+
+
+## Reads a kept PNG (a clothing layer or a decal) as an RGBA8 [Image]. Checked like [method load_scene]: the hash
+## first, then the PNG signature and a size cap of [constant MAX_LAYER_PIXELS] per side before it is decoded.
+func load_image(content_id: String, sha256: String = "") -> GSResult:
+	var path := path_for(content_id)
+	if path == "":
+		return GSResult.fail(GSError.CODE_INVALID, "malformed avatar content id", content_id)
+	if sha256 != "" and FileAccess.file_exists(path) and not _verify(path, sha256.to_lower()):
+		return GSResult.fail(GSError.CODE_INTEGRITY, "kept avatar content failed its hash", content_id)
+	var read := GSPaths.read_bytes(path)
+	if not read.ok:
+		return read.wrap("loading avatar image %s" % content_id)
+	var bytes: PackedByteArray = read.value
+	if bytes.size() < 24 or bytes.slice(0, 8) != PackedByteArray([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]):
+		return GSResult.fail(GSError.CODE_INVALID, "avatar image is not a PNG", content_id)
+	# IHDR: width and height, big-endian, at 16 and 20.
+	var w := (bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19]
+	var h := (bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23]
+	if w <= 0 or h <= 0 or w > MAX_LAYER_PIXELS or h > MAX_LAYER_PIXELS:
+		return GSResult.fail(GSError.CODE_QUOTA, "avatar image is %dx%d, past %d" % [w, h, MAX_LAYER_PIXELS], content_id)
+	var img := Image.new()
+	var err := img.load_png_from_buffer(bytes)
+	if err != OK:
+		return GSResult.failure(GSError.from_engine(err, "decoding avatar image %s" % content_id))
+	img.convert(Image.FORMAT_RGBA8)
+	return GSResult.success(img)
 
 
 ## Reads a GLB's header and JSON chunk and refuses what [GLTFDocument] should never be handed:

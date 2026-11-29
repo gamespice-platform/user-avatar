@@ -59,6 +59,8 @@ The look v2 (spec: `~/docs/avatar-bases-gameplan.md` §2 and §5; the site's con
 - **None**: a look with no base, or a base that fails to load, gives `none_node()`. That is an invisible `Node3D` with `NONE_META`, logged at info and never an error, so a game with no avatar content still runs.
 - **Animation**: the base's `animOverride` and `GSAvatarGamePolicy.anim_override` must both allow it. Playing the override is GameSpice Player Char's `GSHumanoidFigure.set_anim_override` (`GSHumanoidAnimOverride`). The gun, melee, hit and death clips stay the game's, and a missing clip falls back through `GSHumanoidClipFamilies`.
 
+- **Clothing and makeup layers** (`GSAvatarAtlas`): TEXTURE_LAYER parts (shirt, pants, jacket, shoes) and look decals are PNGs on the base's own UVs. `GSAvatarAssembler.merge` composites them at merge time into one runtime atlas per source texture: the skin tint is multiplied in first, then the layers are alpha-over in slot order. The vertex colours of the skin ranges go back to white so clothing is not tinted twice. Images come from `GSAvatarContentCache.load_image` (or `image_fn`), capped at `MAX_LAYER_PIXELS`. A base with no atlas texture notes that in `notes` and paints nothing.
+
 On the bench (`avatar_bases.tscn`, 32 figures, headless on PH), the before layout of one node per part is 6 mesh instances and 6 surfaces per figure. The merged layout is 1 mesh instance and 3 surfaces. The first merge takes about 3.5 ms, and every later figure is a cache hit at about 0.04 ms.
 
 ## Coupling: nothing is imported

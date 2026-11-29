@@ -13,6 +13,8 @@ const NONE_META := &"gs_avatar_none"
 const HASH_META := &"gs_avatar_hash"
 ## A mesh node's slot, for REPLACE and colours; without it the node name, lower-cased, is the slot.
 const SLOT_META := &"gs_slot"
+## Base mesh slots whose UVs lie on the skin atlas and take the skin colour from it once layers are painted.
+const SKIN_SLOTS: Array[String] = ["head", "body", "arms", "legs", "skin"]
 
 ## Where files come from: anything with [code]load_scene(content_id, sha256) -> GSResult[/code] (a [GSAvatarContentCache]).
 var cache: Object = null
@@ -20,6 +22,8 @@ var cache: Object = null
 var scene_fn: Callable
 ## [code]func(decal_id: String) -> GSResult[/code] of an [Image] or [Texture2D]; unset leaves decals off.
 var decal_fn: Callable
+## Overrides [member cache] for PNG layers: [code]func(content: Dictionary, key: String) -> GSResult[/code] of an [Image] or [Texture2D].
+var image_fn: Callable
 var mesh_cache: GSAvatarMeshCache
 ## What the last merge dropped and why.
 var notes: PackedStringArray = PackedStringArray()
@@ -86,6 +90,8 @@ var _bind_of := {}
 var _groups := {}
 var _copies := {}
 var _slot_materials := {}
+## Material to the vertex ranges it holds: [code][[start, count, slot]][/code], for [method _composite].
+var _ranges := {}
 var _default_material: StandardMaterial3D
 
 
@@ -141,11 +147,17 @@ func merge(r: GSAvatarLookResolver.Resolved) -> GSResult:
 		_add_instance(mi, base_root, slot, r.colours, -1)
 	var slots: Array = r.parts.keys()
 	slots.sort()
+	var layers: Array[GSAvatarBasePart] = []
 	for slot: String in slots:
-		_add_part(r.parts[slot], r.colours)
+		var part: GSAvatarBasePart = r.parts[slot]
+		if part.is_layer():
+			layers.append(part)
+		else:
+			_add_part(part, r.colours)
 	# Freed only now: parts resolve their bones through the base's skeleton (a freed one reads as null).
 	_skeleton = null
 	base_root.free()
+	_composite(r, layers)
 	for d: Dictionary in r.decals:
 		_paint_decal(d)
 	var mesh := ArrayMesh.new()
@@ -214,6 +226,7 @@ func _reset() -> void:
 	_groups = {}
 	_copies = {}
 	_slot_materials = {}
+	_ranges = {}
 	_default_material = StandardMaterial3D.new()
 	_default_material.vertex_color_use_as_albedo = true
 
@@ -482,7 +495,11 @@ func _add_surface(mi: MeshInstance3D, s: int, map: PackedInt32Array, xf: Transfo
 		var g := Group.new()
 		g.material = mat
 		_groups[mat] = g
-	(_groups[mat] as Group).add(out_v, out_n, out_t, out_uv, out_c, out_b, out_w, idx)
+	var grp: Group = _groups[mat]
+	if not _ranges.has(mat):
+		_ranges[mat] = []
+	(_ranges[mat] as Array).append([grp.verts.size(), count, slot])
+	grp.add(out_v, out_n, out_t, out_uv, out_c, out_b, out_w, idx)
 	if not _slot_materials.has(slot):
 		_slot_materials[slot] = {}
 	_slot_materials[slot][mat] = true
@@ -522,6 +539,76 @@ func _copy(src: Material) -> Material:
 			(c as BaseMaterial3D).vertex_color_use_as_albedo = true
 		_copies[src] = c
 	return _copies[src]
+
+
+## Paints the look's TEXTURE_LAYER and DECAL parts into the base's skin atlas through [GSAvatarAtlas]: the skin tint
+## moves from the vertices into the atlas (so clothing keeps its own colours), then shirt, pants, jacket and shoes
+## (tinted by a colour target of the same name), then the face decal go over it. One atlas per source texture.
+func _composite(r: GSAvatarLookResolver.Resolved, layers: Array[GSAvatarBasePart]) -> void:
+	if layers.is_empty():
+		return
+	layers.sort_custom(func(a: GSAvatarBasePart, b: GSAvatarBasePart) -> bool:
+		return _layer_order(a) < _layer_order(b))
+	var rows: Array = []
+	for part: GSAvatarBasePart in layers:
+		var img := _load_image(part)
+		if img == null:
+			continue
+		var tint: Variant = r.colours.get(part.slot) if part.mode == GSAvatarBasePart.TEXTURE_LAYER else null
+		rows.append({"image": img, "tint": tint})
+	if rows.is_empty():
+		return
+	var skin_tint: Variant = r.colours.get("skin")
+	var made := {}
+	var painted := 0
+	for mat: Material in _groups.keys():
+		if not mat is BaseMaterial3D or mat == _default_material:
+			continue
+		var bm := mat as BaseMaterial3D
+		if bm.albedo_texture == null:
+			continue
+		var src_tex := bm.albedo_texture
+		if not made.has(src_tex):
+			made[src_tex] = GSAvatarAtlas.compose(src_tex.get_image(), skin_tint, rows)
+		var atlas: Image = made[src_tex]
+		if atlas == null:
+			continue
+		bm.albedo_texture = ImageTexture.create_from_image(atlas)
+		painted += 1
+		# The skin colour is in the atlas now: the skin meshes' vertices go white, other slots keep theirs.
+		if skin_tint is Color:
+			var g: Group = _groups[mat]
+			for range_row: Array in _ranges.get(mat, []):
+				if SKIN_SLOTS.has(range_row[2]):
+					for i in range(range_row[0], range_row[0] + range_row[1]):
+						g.colors[i] = Color.WHITE
+	if painted == 0:
+		notes.append("layers: the base has no atlas texture to paint")
+
+
+func _layer_order(part: GSAvatarBasePart) -> int:
+	if part.mode == GSAvatarBasePart.DECAL:
+		return GSAvatarBasePart.LAYER_SLOTS.size()
+	return GSAvatarBasePart.LAYER_SLOTS.find(part.slot)
+
+
+func _load_image(part: GSAvatarBasePart) -> Image:
+	var res: Variant = null
+	if image_fn.is_valid():
+		res = image_fn.call(part.content, part.key)
+	elif cache != null and cache.has_method("load_image"):
+		res = cache.call("load_image", str(part.content.get("contentId", "")), str(part.content.get("sha256", "")))
+	else:
+		notes.append("%s: no image source" % part.key)
+		return null
+	if not res is GSResult or not res.ok:
+		notes.append("%s: image not loaded" % part.key)
+		return null
+	var img: Image = res.value if res.value is Image else ((res.value as Texture2D).get_image() if res.value is Texture2D else null)
+	if img == null or img.is_empty():
+		notes.append("%s: image is empty" % part.key)
+		return null
+	return img
 
 
 func _paint_decal(d: Dictionary) -> void:
