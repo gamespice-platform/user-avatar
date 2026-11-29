@@ -49,6 +49,18 @@ The *general* version of applying a plan (clearing a mount, instantiating a part
 
 Tinting uses `set_instance_shader_parameter`, not material swaps. Two players wearing the same part share the `Resource` loaded from disk, so editing a material in place recolours both of them: a bug that only appears with more than one player in the level.
 
+## Avatar bases: one merged mesh per look
+
+The look v2 (spec: `~/docs/avatar-bases-gameplan.md` §2 and §5; the site's contract doc `docs/avatar-bases-api.md` was not written yet, so `GSAvatarLook` and `GSAvatarBundle` are read against the spec) is `{baseKey, parts, colours, decals, animSet?, emotes[]}` over a `tmc-avatar-bundle/v1` of bases and parts.
+
+- **Resolution** (`GSAvatarLookResolver`): override > game > member > base defaults. The game's `GSAvatarGamePolicy` limits the bases, forces parts and turns slots off. A base's `off` slot drops a part and a `forced` one keeps its default. `pick()` walks team > member > default and ends at `none()`.
+- **Merge** (`GSAvatarAssembler.merge`): the base scene's meshes, then each part. A REPLACE part hides the base meshes in its `replaces` slots and is re-bound to the base skeleton **by bone name**, so a part rigged with another bone order still fits. An ATTACH part is baked rigid at its slot's bone and offset. Surfaces are grouped per material, colours are baked into vertex colours and decals into a copied albedo. The base scene is freed only after the parts, because the parts resolve their bones through its skeleton (a freed skeleton reads as null, and every part then landed on the hips).
+- **Cache** (`GSAvatarMeshCache.shared()`): by `Resolved.mesh_hash` (base, base content hash, parts, colours, decals). Every figure with that look, bots included, holds one reference, and the last one to leave frees the mesh. `max_looks` is 0 = unlimited; over it, `store` fails with CODE_QUOTA.
+- **None**: a look with no base, or a base that fails to load, gives `none_node()`. That is an invisible `Node3D` with `NONE_META`, logged at info and never an error, so a game with no avatar content still runs.
+- **Animation**: the base's `animOverride` and `GSAvatarGamePolicy.anim_override` must both allow it. Playing the override is GameSpice Player Char's `GSHumanoidFigure.set_anim_override` (`GSHumanoidAnimOverride`). The gun, melee, hit and death clips stay the game's, and a missing clip falls back through `GSHumanoidClipFamilies`.
+
+On the bench (`avatar_bases.tscn`, 32 figures, headless on PH), the before layout of one node per part is 6 mesh instances and 6 surfaces per figure. The merged layout is 1 mesh instance and 3 surfaces. The first merge takes about 3.5 ms, and every later figure is a cache hit at about 0.04 ms.
+
 ## Coupling: nothing is imported
 
 - **GameSpice Cloud** is found through `GSRegistry` as `gs_cloud_client` and duck-typed on `resolve(content_id)`. Absent, parts naming content are simply unavailable, which is correct: the game did not ship them and nothing can fetch them.
