@@ -5,8 +5,8 @@ extends Node
 ## and a before/after count of per-part instancing against the merged mesh.
 ## godot --headless --path . res://examples/avatar_bases.tscn
 
-const SECTIONS := 7
-const CHECKS := 78
+const SECTIONS := 8
+const CHECKS := 86
 const BOTS := 32
 
 const BONES := [
@@ -32,6 +32,7 @@ func _run() -> void:
 	print("gs-user-avatar bases self-test")
 	_test_look()
 	_test_bundle()
+	_test_v2()
 	_test_resolve()
 	_test_fallback()
 	_test_merge()
@@ -58,7 +59,7 @@ func _check(ok: bool, what: String, detail: String = "") -> void:
 
 func _test_look() -> void:
 	_section("look v2")
-	_check(GSAvatarLook.is_slug("kenney-man_2.v1") and not GSAvatarLook.is_slug("-x") and not GSAvatarLook.is_slug("Hat") and not GSAvatarLook.is_slug(""), "slugs are lower-case keys")
+	_check(GSAvatarLook.is_slug("kenney-man-2.v1") and not GSAvatarLook.is_slug("-x") and not GSAvatarLook.is_slug("Hat") and not GSAvatarLook.is_slug(""), "slugs are lower-case keys")
 	var r := GSAvatarLook.from_dict({
 		"baseKey": "kenney-man", "parts": {"hat": "cap"}, "colours": {"body": "#FF0000"},
 		"decals": [{"slot": "body", "id": "star"}], "animSet": "swagger", "emotes": ["wave"],
@@ -74,13 +75,45 @@ func _test_look() -> void:
 	_check(not GSAvatarLook.from_dict({"colours": {"body": "red"}}).ok, "a colour must be #rrggbb")
 	_check(GSAvatarLook.from_dict({"format": "tmc-avatar-look/v9"}).error.code == GSError.CODE_VERSION, "another format is a version error")
 	GSAvatarLook.max_entries = 2
-	_check(not GSAvatarLook.from_dict({"emotes": ["a", "b", "c"]}).ok, "over the entry cap is refused, not trimmed")
+	_check(not GSAvatarLook.from_dict({"emotes": ["aa", "bb", "cc"]}).ok, "over the entry cap is refused, not trimmed")
 	GSAvatarLook.max_entries = 0
 	var many: Array = []
-	for i in 300:
+	for i in GSAvatarLook.MAX_EMOTES:
 		many.append("e%d" % i)
 	_check(GSAvatarLook.from_dict({"emotes": many}).ok, "a cap of 0 is unlimited")
 	GSAvatarLook.max_entries = 256
+	_completed += 1
+
+
+func _test_v2() -> void:
+	_section("look v2, doc bundle and atlas")
+	var r := GSAvatarLook.from_dict({"v": 2, "baseKey": "builtin:blocky", "parts": {"hat": "cap", "shirt": null}, "colours": {"skin": "#C08060"},
+		"decals": [{"key": "freckles", "colour": "#112233"}], "animSet": null, "emotes": []})
+	_check(r.ok and r.value.base_key == "builtin:blocky" and r.value.decals.size() == 1, "a v2 look reads", r.error.message if not r.ok else "")
+	_check(GSAvatarLook.from_dict({"v": 3, "baseKey": "builtin:blocky"}).ok == false, "an unknown version is refused")
+	var many := []
+	for i in 9:
+		many.append({"key": "d%d" % i})
+	_check(not GSAvatarLook.from_dict({"v": 2, "baseKey": "builtin:blocky", "decals": many}).ok, "more than 8 decals is refused")
+	_check(not GSAvatarLook.is_slug("a"), "a slug needs 2 characters")
+	var b := GSAvatarBundle.from_dict({"format": "tmc-avatar-bundle/v1", "groups": [], "actions": [], "apps": [],
+		"actionSets": [{"key": "std", "rigProfile": "humanoid-v1", "clips": {"idle": "idle-a", "walk": "walk-a"}}],
+		"models": [
+			{"key": "kenney-man", "role": "BASE", "rigProfile": "humanoid-v1", "slotPolicy": {"clothing": "allowed"}, "animSet": "std",
+				"file": {"sha256": "aa", "size": 1, "url": "/c/aa"}},
+			{"key": "figure-1", "role": "FIGURE", "rigProfile": "humanoid-v1", "file": {"sha256": "bb", "size": 1, "url": "/c/bb"}}],
+		"parts": [{"key": "tee", "slot": "shirt", "mode": "TEXTURE_LAYER", "fitsProfiles": [], "file": {"sha256": "cc", "size": 1, "url": "/c/cc"}}]})
+	_check(b.ok and b.value.bases.size() == 1 and b.value.figures_skipped == 1, "a doc bundle keeps BASE models and skips FIGURE", b.error.message if not b.ok else "")
+	if b.ok:
+		_check(b.value.base("kenney-man").anim_set.has("walk") and b.value.part("tee").is_layer(), "animSet key resolves to families; TEXTURE_LAYER reads")
+	var skin := Image.create(2, 1, false, Image.FORMAT_RGBA8)
+	skin.fill(Color(0.5, 0.5, 0.5, 1))
+	var layer := Image.create(2, 1, false, Image.FORMAT_RGBA8)
+	layer.set_pixel(0, 0, Color(1, 0, 0, 1))
+	layer.set_pixel(1, 0, Color(0, 0, 0, 0))
+	var out := GSAvatarAtlas.compose(skin, Color(1, 0, 0, 1), [{"image": layer, "tint": null}])
+	_check(out != null and out.get_pixel(0, 0).is_equal_approx(Color(1, 0, 0, 1)), "an opaque layer pixel covers the skin")
+	_check(out != null and out.get_pixel(1, 0).r > 0.45 and out.get_pixel(1, 0).g < 0.05, "a clear layer pixel leaves the tinted skin")
 	_completed += 1
 
 
@@ -126,9 +159,9 @@ func _test_bundle() -> void:
 	_check(man.missing_families().is_empty() and b.base("operator").missing_families().size() == 6, "required clip families are checked")
 	_check(b.part("cap").attach_bone() == "Head" and b.part("team-vest").attach_bone() == "UpperChest", "a part hangs on its slot's bone")
 	_check(b.part("helmet").mode == GSAvatarBasePart.REPLACE and b.part("helmet").policy_slot() == "head", "REPLACE parts read")
-	_check(GSAvatarBasePart.from_dict({"key": "x", "slot": "head", "mode": "REPLACE", "fitsProfiles": ["a"]}).error.code == GSError.CODE_INVALID, "REPLACE needs replaces")
-	_check(not GSAvatarBasePart.from_dict({"key": "x", "slot": "hat"}).ok, "a part must fit some rig")
-	_check(not GSAvatarBasePart.from_dict({"key": "x", "slot": "hat", "bone": "LeftFoot", "fitsProfiles": ["a"]}).ok, "a bone the slot does not allow is refused")
+	_check(GSAvatarBasePart.from_dict({"key": "xx", "slot": "head", "mode": "REPLACE", "fitsProfiles": ["aa"]}).error.code == GSError.CODE_INVALID, "REPLACE needs replaces")
+	_check(GSAvatarBasePart.from_dict({"key": "xx", "slot": "hat"}).ok and GSAvatarBasePart.from_dict({"key": "xx", "slot": "hat"}).value.fits("any-rig"), "empty fitsProfiles fits any humanoid")
+	_check(not GSAvatarBasePart.from_dict({"key": "xx", "slot": "hat", "bone": "LeftFoot", "fitsProfiles": ["aa"]}).ok, "a bone the slot does not allow is refused")
 	_check(not GSAvatarBase.from_dict({"key": "x", "rigProfile": "r", "slots": {"hair": "maybe"}}).ok, "a slot policy must be allowed, forced or off")
 	var dup := _bundle_dict()
 	(dup["parts"] as Array).append((dup["parts"] as Array)[0])

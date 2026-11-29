@@ -2,7 +2,8 @@ class_name GSAvatarBase
 extends RefCounted
 
 ## One avatar base: a model, the rig profile its parts and clips must fit, its default look, and what a
-## member may change. Data only, read from the site's library or a [code]tmc-avatar-bundle/v1[/code]; loads nothing.
+## member may change. Data only, read from the site's library or a [code]tmc-avatar-bundle/v1[/code] model
+## ([code]role: BASE[/code], [code]slotPolicy[/code], [code]animSet[/code] a set key); loads nothing.
 ## A base with every slot off is legal (a fixed operator). A slot the site does not list is off: fail closed.
 
 ## The customisable slots, as the site names them.
@@ -26,14 +27,16 @@ var slots: Dictionary = {}
 var default_parts: Dictionary = {}
 ## Colour target to [Color].
 var default_colours: Dictionary = {}
-## The clip families this base supplies.
+## The clip families this base supplies; filled from [member anim_set_key]'s action set by [GSAvatarBundle].
 var anim_set: PackedStringArray = PackedStringArray()
+## The action set the base animates with, or empty for the clips in its own model.
+var anim_set_key: String = ""
 ## Whether a member may swap cosmetic locomotion clips on this base.
 var anim_override: bool = false
 ## The one app this base belongs to; empty is every app.
 var app_id: String = ""
 var group: String = ""
-## The model file: [code]{contentId, sha256}[/code] as a wearable row carries them.
+## The model file ([method GSAvatarLook.read_file]): [code]{contentId, sha256, url, size, path}[/code].
 var content: Dictionary = {}
 
 
@@ -49,9 +52,9 @@ static func from_dict(d: Variant) -> GSResult:
 	out.rig_profile = str(src.get("rigProfile", ""))
 	if not GSAvatarLook.is_slug(out.rig_profile):
 		return GSResult.fail(GSError.CODE_PARSE, "avatar base %s has no usable rigProfile" % out.key)
-	var raw_slots: Variant = src.get("slots", {})
+	var raw_slots: Variant = src.get("slotPolicy", src.get("slots", {}))
 	if not raw_slots is Dictionary:
-		return GSResult.fail(GSError.CODE_PARSE, "avatar base %s slots is not an object" % out.key)
+		return GSResult.fail(GSError.CODE_PARSE, "avatar base %s slotPolicy is not an object" % out.key)
 	for slot: String in SLOTS:
 		var mode := StringName(str((raw_slots as Dictionary).get(slot, "off")).to_lower())
 		if mode != ALLOWED and mode != FORCED and mode != OFF:
@@ -65,17 +68,21 @@ static func from_dict(d: Variant) -> GSResult:
 	if colours is GSResult:
 		return colours
 	out.default_colours = colours
+	# A set key (or null) in the doc; a list of families in the older shape.
 	var families: Variant = src.get("animSet", [])
-	if not families is Array:
-		return GSResult.fail(GSError.CODE_PARSE, "avatar base %s animSet is not an array" % out.key)
-	for f: Variant in families:
-		out.anim_set.append(str(f))
+	if families is String and GSAvatarLook.is_slug(families):
+		out.anim_set_key = families
+	elif families is Array:
+		for f: Variant in families:
+			out.anim_set.append(str(f))
+	elif families != null:
+		return GSResult.fail(GSError.CODE_PARSE, "avatar base %s animSet is not a key, null or an array" % out.key)
 	if not src.get("animOverride", false) is bool:
 		return GSResult.fail(GSError.CODE_PARSE, "avatar base %s animOverride is not a boolean" % out.key)
 	out.anim_override = src.get("animOverride", false)
 	out.app_id = "" if src.get("appId") == null else str(src.get("appId"))
 	out.group = "" if src.get("group") == null else str(src.get("group"))
-	out.content = {"contentId": str(src.get("contentId", "")), "sha256": str(src.get("sha256", ""))}
+	out.content = GSAvatarLook.read_file(src)
 	return GSResult.success(out)
 
 
