@@ -129,3 +129,5 @@ Expect rough edges and breaking changes. No dates are promised. Report problems 
 ## Licence
 
 MIT licence, see [LICENSE](LICENSE). The only closed part of the [**GameSpice**](https://gamespice.net) platform is the web back end; you can use your own instead of GameSpice's.
+
+The default Blocky base (modular parts, 20 heads, 20 hair meshes, clothing layers, CC0) is described in [docs/blocky-base.md](docs/blocky-base.md).
