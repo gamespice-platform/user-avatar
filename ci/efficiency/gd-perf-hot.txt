@@ -1,0 +1,28 @@
+# Runtime scripts checked by gs-ci scripts/check-gd-perf.py (tools/gd_perf_lint.py).
+# One fnmatch glob per line over tracked paths. Baseline: ci/efficiency/gd-perf.tsv (shrink only).
+addons/gs_user_avatar/actions/gs_avatar_action_input.gd
+addons/gs_user_avatar/actions/gs_avatar_actions.gd
+addons/gs_user_avatar/actions/gs_avatar_content_cache.gd
+addons/gs_user_avatar/actions/gs_avatar_content_fetcher.gd
+addons/gs_user_avatar/catalogue/gs_avatar_catalogue.gd
+addons/gs_user_avatar/core/gs_avatar.gd
+addons/gs_user_avatar/core/gs_avatar_entitlements.gd
+addons/gs_user_avatar/core/gs_avatar_key.gd
+addons/gs_user_avatar/core/gs_avatar_part.gd
+addons/gs_user_avatar/core/gs_avatar_schema.gd
+addons/gs_user_avatar/core/gs_avatar_slot.gd
+addons/gs_user_avatar/gs_avatar_config.gd
+addons/gs_user_avatar/gs_avatar_manager.gd
+addons/gs_user_avatar/gs_avatar_plugin.gd
+addons/gs_user_avatar/net/gs_avatar_library_client.gd
+addons/gs_user_avatar/net/gs_avatar_sync.gd
+addons/gs_user_avatar/rules/gs_avatar_app_rules.gd
+addons/gs_user_avatar/runtime/gs_avatar_builder.gd
+addons/gs_user_avatar/store/gs_avatar_store.gd
+addons/gs_user_avatar/store/gs_avatar_store_backbone.gd
+addons/gs_user_avatar/store/gs_avatar_store_local.gd
+addons/gs_user_avatar/store/gs_avatar_store_memory.gd
+addons/gs_user_avatar/wearables/gs_avatar_wearables.gd
+
+# Run once or per event (specs, validation, parsing, serialization), not per frame:
+cold+: ^(from_.*|to_.*|describe.*|specs|cvar_specs|set_cvar|follow_cvars|validate.*|parse_.*|_parse_.*|serialize.*|deserialize.*|save.*|_save.*|open.*|close.*|start.*|stop.*|connect.*|disconnect.*)$
