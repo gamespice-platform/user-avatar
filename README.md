@@ -4,12 +4,17 @@ Player avatars as data, so a dedicated server can check one without ever loading
 
 This is a GameSpice addon, MIT, built with Claude Code, tested headless with `examples/avatar_demo.tscn`. The games in [Zee's Games](https://zeesgames.com) are built on GameSpice addons and run on live servers, and avatars are validated by this code there. Bug reports go to the [issue tracker](https://github.com/gamespice-platform/user-avatar/issues).
 
-## Install
+## Install / Getting started
 
 1. Get [Godot 4.7](https://godotengine.org/download).
 2. Either use [GameSpice Bootstrap](https://github.com/gamespice-platform/bootstrap), which clones every project and links the addons, or copy `addons/gs_user_avatar/` and [GameSpice Core](https://github.com/gamespice-platform/core)'s `addons/gs_core/` into your project and enable both in *Project > Project Settings > Plugins*.
 
 GameSpice Core and [GameSpice Save](https://github.com/gamespice-platform/save) (copy its `addons/gs_save/` beside `gs_core`) are the dependencies. [GameSpice User](https://github.com/gamespice-platform/user), [GameSpice Cloud](https://github.com/gamespice-platform/cloud), [GameSpice Net](https://github.com/gamespice-platform/net) and [GameSpice Server](https://github.com/gamespice-platform/server) work with it, and none is imported.
+
+```bash
+git clone https://github.com/gamespice-platform/user-avatar
+cp -r user-avatar/addons/gs_user_avatar your-project/addons/   # then enable the plugin; copy gs_core too
+```
 
 ## Use
 
@@ -37,21 +42,21 @@ a.set_colour(&"hair", 0, Color("6b4423"))
 
 Validation answers four questions from ids alone: does the slot exist, does the part exist and fit that slot, is the player entitled to it, and are the colours within the part's channel count. Nothing is loaded.
 
-## What is in it
+## What it does
 
-| Class | What it is |
-| --- | --- |
-| `GSAvatar` | The document: versioned, with a stable digest. |
-| `GSAvatarSchema` | Slots, parts, and the `validate` and `conform` pair. |
-| `GSAvatarSlot`, `GSAvatarPart` | What a game defines: layers, defaults, fallbacks, entitlement. |
-| `GSAvatarEntitlements` | What one player may wear. Owns nothing by default. |
-| `GSAvatarCatalogue` | Part id to content, through GameSpice Cloud when it is installed. |
-| `GSAvatarBuilder` | Plan (pure) and apply (touches nodes). |
-| `GSAvatarSync` | Bit-packed wire format and the back end endpoints. |
-| `GSAvatarStore` | Where documents live: memory, JSON files or a back end. |
-| `GSAvatarActions`, `GSAvatarActionInput` | A player's equipped emotes, poses and gestures, a starter set, and the keys (`,` `;` `/` by default, rebindable) and console commands that play them. |
-| `GSAvatarContentCache` | Uploaded avatar and action GLBs, kept by content id after a size and hash check. |
-| `GSAvatarManager` | Resolve, conform, validate, publish, cache, rate-limit. |
+| Class | What it is | State |
+| --- | --- | --- |
+| `GSAvatar` | The document: versioned, with a stable digest. | Works |
+| `GSAvatarSchema` | Slots, parts, and the `validate` and `conform` pair. | Works |
+| `GSAvatarSlot`, `GSAvatarPart` | What a game defines: layers, defaults, fallbacks, entitlement. | Works |
+| `GSAvatarEntitlements` | What one player may wear. Owns nothing by default. | Works |
+| `GSAvatarCatalogue` | Part id to content, through GameSpice Cloud when it is installed. | Works |
+| `GSAvatarBuilder` | Plan (pure) and apply (touches nodes). | Works |
+| `GSAvatarSync` | Bit-packed wire format and the back end endpoints. | Works |
+| `GSAvatarStore` | Where documents live: memory, JSON files or a back end. | Works |
+| `GSAvatarActions`, `GSAvatarActionInput` | A player's equipped emotes, poses and gestures, a starter set, and the keys (`,` `;` `/` by default, rebindable) and console commands that play them. | Works |
+| `GSAvatarContentCache` | Uploaded avatar and action GLBs, kept by content id after a size and hash check. | Works |
+| `GSAvatarManager` | Resolve, conform, validate, publish, cache, rate-limit. | Works |
 
 ## Avatars that follow a player between servers
 
@@ -81,6 +86,12 @@ The protocol is `GET`, `PUT` and `DELETE /user/{key}/avatar`, plus a public `GET
 ## Testing
 
 Import the project once, then run `examples/avatar_demo.tscn` headless with Godot. It exits non-zero on failure. One `ERR avatar.store an avatar was not saved` line on stderr is expected, because the suite fails a back end write on purpose.
+
+## Documentation
+
+- [`docs/document.md`](docs/document.md): The avatar document.
+- [`docs/history.md`](docs/history.md): History.
+- [`docs/integration.md`](docs/integration.md): Integration.
 
 ## Used by
 
