@@ -5,7 +5,7 @@ extends Node
 ## godot --headless --path . res://examples/avatar_wearables.tscn
 
 const SECTIONS := 6
-const CHECKS := 54
+const CHECKS := 55
 
 var _entered := 0
 var _completed := 0
@@ -163,6 +163,13 @@ func _test_apply() -> void:
 	_check(bare.apply(sk, [{"id": 8, "slot": "hat"}]).value == 0, "no content source hangs nothing")
 	_check(not w.apply(null, rows).ok, "no skeleton fails")
 	sk.queue_free()
+	var first := _skeleton(["Hips", "Head"])
+	w.apply(first, [{"id": 9, "slot": "hat"}])
+	first.free()
+	var rebuilt := _skeleton(["Hips", "Head"])
+	var rehung := w.apply(rebuilt, [{"id": 9, "slot": "hat"}])
+	_check(rehung != null and rehung.ok and rehung.value == 1, "a rebuilt figure is dressed again after the old one was freed")
+	rebuilt.queue_free()
 	_completed += 1
 
 

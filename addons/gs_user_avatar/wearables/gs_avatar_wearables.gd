@@ -157,7 +157,9 @@ func apply(skeleton: Skeleton3D, rows: Array) -> GSResult:
 ## Removes everything [method apply] hung.
 func clear() -> void:
 	for slot in _applied:
-		var mount: Node = _applied[slot]["mount"]
+		# Untyped: a rebuilt figure has already freed its mounts, and a freed object cannot be
+		# assigned to a typed variable, which would abort the apply that called this.
+		var mount: Variant = _applied[slot]["mount"]
 		if is_instance_valid(mount):
 			mount.get_parent().remove_child(mount)
 			mount.queue_free()
