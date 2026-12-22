@@ -129,6 +129,15 @@ func urls_for(url: String) -> PackedStringArray:
 	return out
 
 
+## [method urls_for] the row's url, then the site's own copy of the same bytes (`siteUrl`), which a browser
+## can read when the CDN's answer carries no CORS header.
+func _copies_of(url: String, site: Variant) -> PackedStringArray:
+	var urls := urls_for(url)
+	if site is String and (site.begins_with("https://") or site.begins_with("http://")) and not urls.has(site):
+		urls.append(site)
+	return urls
+
+
 ## Tries each url in turn until one delivers bytes the cache accepts. One download at a time per
 ## file: whoever wants the same bytes meanwhile waits and keeps a copy of them.
 func _download(row: Dictionary) -> GSResult:
@@ -144,7 +153,7 @@ func _download(row: Dictionary) -> GSResult:
 			return last
 	_writer[file] = weakref(self)
 	_writer_http[file] = weakref(http)
-	for url in urls_for(String(row["url"])):
+	for url in _copies_of(String(row["url"]), row.get("siteUrl")):
 		last = await _download_from(row, url)
 		if last.ok:
 			if _arrived.size() > 1024:

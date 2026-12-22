@@ -4,7 +4,7 @@ extends Node
 ## library and the files. godot --headless --path . res://examples/avatar_fetch.tscn
 
 const SECTIONS := 8
-const CHECKS := 47
+const CHECKS := 50
 
 var _entered := 0
 var _completed := 0
@@ -317,6 +317,24 @@ func _test_mirrors_resume() -> void:
 	http.requests.clear()
 	res = await fetcher.fetch_rows([avatar])
 	_check(res.ok and fetcher.cache.has(avatar), "resume off still downloads in one request")
+
+	fetcher.resume = true
+	var listed := avatar.duplicate()
+	listed["siteUrl"] = "https://site.test/api/avatar/v1/file?key=5"
+	http.files[listed["siteUrl"]] = glb
+	GSPaths.remove_tree(fetcher.cache.directory)
+	http.requests.clear()
+	res = await fetcher.fetch_rows([listed])
+	_check(res.ok and not http.requests.has(listed["siteUrl"]), "the site's copy is not asked for while the origin answers")
+	GSPaths.remove_tree(fetcher.cache.directory)
+	http.files.erase(origin)
+	http.requests.clear()
+	res = await fetcher.fetch_rows([listed])
+	_check(res.ok and http.requests == [origin, listed["siteUrl"]] and fetcher.cache.has(avatar), "an origin a browser may not read falls back to the site's copy", str(http.requests))
+	GSPaths.remove_tree(fetcher.cache.directory)
+	listed["siteUrl"] = "file:///etc/hosts"
+	res = await fetcher.fetch_rows([listed])
+	_check(not res.ok and not http.requests.has("file:///etc/hosts"), "a site copy that is not http is never asked for")
 	_cleanup(fx)
 	_completed += 1
 
