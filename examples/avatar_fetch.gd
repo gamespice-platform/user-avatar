@@ -3,8 +3,8 @@ extends Node
 ## Fetch-before-connect for avatar and action files, offline: a fake HTTP client serves the
 ## library and the files. godot --headless --path . res://examples/avatar_fetch.tscn
 
-const SECTIONS := 7
-const CHECKS := 44
+const SECTIONS := 8
+const CHECKS := 47
 
 var _entered := 0
 var _completed := 0
@@ -29,6 +29,9 @@ class FakeHttp extends GSHttp:
 	var cut := {}
 	## The Range start of every download, in order.
 	var ranges: Array[int] = []
+
+	## Frames a download is held open halfway, as a real one is.
+	var slow_frames := 0
 
 	## Every max_bytes asked for, in order; urls that answer short and still report success.
 	var caps: Array[int] = []
@@ -61,6 +64,12 @@ class FakeHttp extends GSHttp:
 		GSPaths.ensure_parent_dir(dest)
 		var f := FileAccess.open(dest, FileAccess.READ_WRITE if range_start > 0 and FileAccess.file_exists(dest) else FileAccess.WRITE)
 		f.seek_end()
+		if slow_frames > 0:
+			f.store_buffer(body.slice(0, body.size() / 2))
+			f.flush()
+			for i in slow_frames:
+				await get_tree().process_frame
+			body = body.slice(body.size() / 2)
 		f.store_buffer(body)
 		f.close()
 		if stop >= 0:
@@ -82,6 +91,7 @@ func _run() -> void:
 	await _test_actions_read()
 	await _test_mirrors_resume()
 	await _test_caps()
+	await _test_same_bytes()
 	_check(_completed == _entered and _entered == SECTIONS, "every section ran (%d of %d)" % [_completed, SECTIONS])
 	_check(_passed + _failed + 1 == CHECKS, "every check ran (%d of %d)" % [_passed + _failed + 1, CHECKS])
 	print("%d passed, %d failed" % [_passed, _failed])
@@ -347,3 +357,29 @@ func _test_caps() -> void:
 	_check(res.ok and http.caps == [size, size], "an in-memory download is capped the same way", str(http.caps))
 	_cleanup(fx)
 	_completed += 1
+
+
+## A player who equips one clip in several slots owns several content ids with the same bytes.
+func _test_same_bytes() -> void:
+	_section("the same bytes under several ids, fetched at once")
+	var fx := _fixture()
+	var fetcher: GSAvatarContentFetcher = fx[0]
+	var http: FakeHttp = fx[1]
+	http.slow_frames = 3
+	var rows := [fx[2], fx[3]]
+	var results: Array[GSResult] = []
+	for row: Dictionary in rows:
+		_fetch_into(fetcher, row, results)
+	for i in 60:
+		if results.size() == rows.size():
+			break
+		await get_tree().process_frame
+	_check(results.size() == 2 and results[0].ok and results[1].ok, "both arrive", str(results))
+	_check(fetcher.cache.has(fx[2]) and fetcher.cache.has(fx[3]), "each is kept under its own id")
+	_check(http.ranges == [0], "and the file is downloaded once", str(http.ranges))
+	_cleanup(fx)
+	_completed += 1
+
+
+func _fetch_into(fetcher: GSAvatarContentFetcher, row: Dictionary, results: Array[GSResult]) -> void:
+	results.append(await fetcher.fetch_rows([row]))

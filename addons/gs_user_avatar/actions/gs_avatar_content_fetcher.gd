@@ -31,6 +31,13 @@ var mirror_alternatives_fn: Callable = Callable()
 ## after an interruption; off reads each file into memory in one request.
 var resume := true
 
+## directory/sha256 -> the fetcher and the client downloading that file. Equipped actions often share one
+## clip under several content ids, and two downloads into one partial spoil each other.
+static var _writer: Dictionary[String, WeakRef] = {}
+static var _writer_http: Dictionary[String, WeakRef] = {}
+## directory/sha256 -> the kept file those bytes last ended up in.
+static var _arrived: Dictionary[String, String] = {}
+
 
 ## Fetches the library, then every missing file in [param required]. Success value is the
 ## number of files downloaded (zero when all were already kept).
@@ -122,15 +129,36 @@ func urls_for(url: String) -> PackedStringArray:
 	return out
 
 
-## Tries each url in turn until one delivers bytes the cache accepts.
+## Tries each url in turn until one delivers bytes the cache accepts. One download at a time per
+## file: whoever wants the same bytes meanwhile waits and keeps a copy of them.
 func _download(row: Dictionary) -> GSResult:
 	var last := GSResult.fail(GSError.CODE_STATE, "no url to download from")
+	var sha := String(row.get("sha256", "")).to_lower()
+	var file := cache.directory.path_join(sha)
+	while _is_being_written(file):
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	var twin: String = _arrived.get(file, "")
+	if twin != "" and FileAccess.file_exists(twin) and GSPaths.file_size(twin) == int(row["size"]):
+		last = cache.store(row, FileAccess.get_file_as_bytes(twin))
+		if last.ok:
+			return last
+	_writer[file] = weakref(self)
+	_writer_http[file] = weakref(http)
 	for url in urls_for(String(row["url"])):
 		last = await _download_from(row, url)
 		if last.ok:
-			return last
+			if _arrived.size() > 1024:
+				_arrived.clear()
+			_arrived[file] = String(last.value)
+			break
 		GSLog.debug(CHANNEL, "%s from %s: %s" % [row["contentId"], url, last.error.message])
+	var _was := _writer.erase(file)
 	return last
+
+
+## Whether a live download owns [param file]. One whose fetcher or client was freed never finishes.
+static func _is_being_written(file: String) -> bool:
+	return _writer.has(file) and _writer[file].get_ref() != null and _writer_http[file].get_ref() != null
 
 
 func _download_from(row: Dictionary, url: String) -> GSResult:
