@@ -86,7 +86,8 @@ func _verify(path: String, sha: String) -> bool:
 	return true
 
 
-## Keeps [param bytes] for [param row] after checking id, size, sha256 and the GLB magic.
+## Keeps [param bytes] for [param row] after checking id, size, sha256 and what the file is: a GLB that
+## passes [method check_glb], or a clothing layer's or decal's PNG ([method check_png]).
 func store(row: Dictionary, bytes: PackedByteArray) -> GSResult:
 	var content_id := String(row.get("contentId", ""))
 	var path := path_for(content_id)
@@ -96,9 +97,7 @@ func store(row: Dictionary, bytes: PackedByteArray) -> GSResult:
 		return GSResult.fail(GSError.CODE_INTEGRITY, "avatar content has the wrong size", content_id)
 	if GSHash.sha256_bytes(bytes) != String(row.get("sha256", "")).to_lower():
 		return GSResult.fail(GSError.CODE_INTEGRITY, "avatar content hash mismatch", content_id)
-	if bytes.size() < 4 or bytes.slice(0, 4).get_string_from_ascii() != "glTF":
-		return GSResult.fail(GSError.CODE_INVALID, "avatar content is not a binary glTF", content_id)
-	var safe := check_glb(bytes, content_id.get_slice("/", 0))
+	var safe := check_png(bytes) if _is_png(bytes) else check_glb(bytes, content_id.get_slice("/", 0))
 	if not safe.ok:
 		return safe.wrap("avatar content %s" % content_id)
 
@@ -154,19 +153,30 @@ func load_image(content_id: String, sha256: String = "") -> GSResult:
 	if not read.ok:
 		return read.wrap("loading avatar image %s" % content_id)
 	var bytes: PackedByteArray = read.value
-	if bytes.size() < 24 or bytes.slice(0, 8) != PackedByteArray([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]):
-		return GSResult.fail(GSError.CODE_INVALID, "avatar image is not a PNG", content_id)
-	# IHDR: width and height, big-endian, at 16 and 20.
-	var w := (bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19]
-	var h := (bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23]
-	if w <= 0 or h <= 0 or w > MAX_LAYER_PIXELS or h > MAX_LAYER_PIXELS:
-		return GSResult.fail(GSError.CODE_QUOTA, "avatar image is %dx%d, past %d" % [w, h, MAX_LAYER_PIXELS], content_id)
+	var safe := check_png(bytes)
+	if not safe.ok:
+		return safe.wrap("loading avatar image %s" % content_id)
 	var img := Image.new()
 	var err := img.load_png_from_buffer(bytes)
 	if err != OK:
 		return GSResult.failure(GSError.from_engine(err, "decoding avatar image %s" % content_id))
 	img.convert(Image.FORMAT_RGBA8)
 	return GSResult.success(img)
+
+
+static func _is_png(bytes: PackedByteArray) -> bool:
+	return bytes.size() >= 24 and _be32(bytes, 0) == 0x89504E47 and _be32(bytes, 4) == 0x0D0A1A0A
+
+
+## Whether [param bytes] are a PNG of at most [constant MAX_LAYER_PIXELS] per side, from its header alone.
+static func check_png(bytes: PackedByteArray) -> GSResult:
+	if not _is_png(bytes):
+		return GSResult.fail(GSError.CODE_INVALID, "avatar image is not a PNG")
+	var w := _be32(bytes, 16)
+	var h := _be32(bytes, 20)
+	if w <= 0 or h <= 0 or w > MAX_LAYER_PIXELS or h > MAX_LAYER_PIXELS:
+		return GSResult.fail(GSError.CODE_QUOTA, "avatar image is %dx%d, past %d" % [w, h, MAX_LAYER_PIXELS])  # perf-lint: allow string_build a refusal, once a download
+	return GSResult.success(true)
 
 
 ## Reads a GLB's header and JSON chunk and refuses what [GLTFDocument] should never be handed:
@@ -230,22 +240,38 @@ static func check_glb(bytes: PackedByteArray, kind: String = "") -> GSResult:
 	for skin: Variant in _list(g, "skins"):
 		if skin is Dictionary and _list(skin, "joints").size() > MAX_JOINTS:
 			return _refuse("too many joints")
+	return _check_images(g, bin)
+
+
+## Every image in the glTF [param g] is inside the file, PNG or JPEG, and at most [constant MAX_IMAGE_SIDE] a side.
+static func _check_images(g: Dictionary, bin: PackedByteArray) -> GSResult:  # perf-lint: allow untyped_array parsed JSON, once a download
 	var views := _list(g, "bufferViews")
+	var buffers := _list(g, "buffers")
 	for image: Variant in _list(g, "images"):
 		if not image is Dictionary:
 			return _refuse("a malformed image")
-		var im: Dictionary = image
-		if im.has("uri") and not String(im["uri"]).begins_with("data:"):
-			return _refuse("an image outside the file")
+		var im: Dictionary = image  # perf-lint: allow untyped_array parsed JSON, once a download
+		if im.has("uri"):
+			# The parser reads the uri before the view, so this is the picture to measure.
+			var uri := String(im["uri"])
+			var comma := uri.find(";base64,")
+			if not uri.begins_with("data:") or comma < 0 or comma > 64:
+				return _refuse("an image outside the file")
+			var inline := _image_side(Marshalls.base64_to_raw(uri.substr(comma + 8, 65536)))
+			if inline < 0 or inline > MAX_IMAGE_SIDE:
+				return _refuse("an inline image that is not PNG or JPEG, or larger than %d px" % MAX_IMAGE_SIDE)  # perf-lint: allow string_build a refusal, once a download
 		if im.has("bufferView"):
 			var vi := int(im["bufferView"])
 			if vi < 0 or vi >= views.size() or not views[vi] is Dictionary:
 				return _refuse("an image with no buffer view")
-			var view: Dictionary = views[vi]
+			var view: Dictionary = views[vi]  # perf-lint: allow untyped_array parsed JSON, once a download
+			# Measured in the BIN chunk below, so it must be the buffer the parser reads too.
+			if int(view.get("buffer", 0)) != 0 or buffers.is_empty() or not buffers[0] is Dictionary or (buffers[0] as Dictionary).has("uri"):
+				return _refuse("an image outside the BIN chunk")
 			var at := int(view.get("byteOffset", 0))
 			var side := _image_side(bin.slice(at, mini(bin.size(), at + mini(int(view.get("byteLength", 0)), 65536))))
 			if side < 0 or side > MAX_IMAGE_SIDE:
-				return _refuse("an embedded image that is not PNG or JPEG, or larger than %d px" % MAX_IMAGE_SIDE)
+				return _refuse("an embedded image that is not PNG or JPEG, or larger than %d px" % MAX_IMAGE_SIDE)  # perf-lint: allow string_build a refusal, once a download
 	return GSResult.success(true)
 
 

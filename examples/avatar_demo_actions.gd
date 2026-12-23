@@ -219,6 +219,23 @@ func _test_hostile_glbs(cache: GSAvatarContentCache, glb: PackedByteArray) -> vo
 	h._check(refused.call(_repack(glb, many), "avatar/7/4"), "a node count past the cap is refused")
 	h._check(refused.call(_repack(glb, func(g: Dictionary) -> void: g["accessors"][0]["count"] = 900_000_000), "avatar/7/5"),
 		"an absurd accessor count is refused")
+	var huge := Image.create_empty(8, 8, false, Image.FORMAT_RGBA8).save_png_to_buffer()
+	huge.encode_u8(16 + 2, 0x7F)  # the header now says 32520 px wide
+	var inline := "data:image/png;base64," + Marshalls.raw_to_base64(huge)
+	h._check(refused.call(_repack(glb, func(g: Dictionary) -> void: g["images"] = [{"uri": inline}]), "avatar/7/9"),
+		"an inline image past the size cap is refused")
+	var second := func(g: Dictionary) -> void:
+		(g["buffers"] as Array).append({"uri": "data:application/octet-stream;base64," + Marshalls.raw_to_base64(huge), "byteLength": huge.size()})
+		(g["bufferViews"] as Array).append({"buffer": 1, "byteOffset": 0, "byteLength": huge.size()})
+		g["images"] = [{"bufferView": (g["bufferViews"] as Array).size() - 1, "mimeType": "image/png"}]
+	h._check(refused.call(_repack(glb, second), "avatar/7/10"), "an image in a second buffer is refused")
+	var layer := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8).save_png_to_buffer()
+	var layer_row := {"contentId": "wearable/7/11", "size": layer.size(), "sha256": GSHash.sha256_bytes(layer)}
+	var layered := cache.store(layer_row, layer)
+	h._check(layered.ok and cache.has(layer_row) and cache.load_image("wearable/7/11", layer_row["sha256"]).ok
+		and not cache.load_scene("wearable/7/11").ok, "a clothing layer's PNG is kept and read back as an image")
+	var wide := cache.store({"contentId": "wearable/7/12", "size": huge.size(), "sha256": GSHash.sha256_bytes(huge)}, huge)
+	h._check(not wide.ok and wide.error.code == GSError.CODE_QUOTA, "a layer PNG past the size cap is refused")
 	h._check(refused.call(glb + PackedByteArray([0, 0, 0, 0]), "avatar/7/6"),
 		"a GLB whose header length disagrees with its size is refused")
 	var camera := func(g: Dictionary) -> void:
