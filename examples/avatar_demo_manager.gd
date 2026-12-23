@@ -286,10 +286,6 @@ func _test_manager_entitlements() -> void:
 	h._done()
 
 
-## The backbone protocol, served from a dictionary: offline, but [GSAvatarStoreBackbone] is where a wrong PATH or status code is silent and total.
-## Extends [GSHttp] (typed on the store) and overrides [method request] alone, so get_json/put_json keep the real JSON parsing.
-
-
 func _rejoin_keeps_expiry(manager: GSAvatarManager, key: String, nothing: GSAvatarEntitlements) -> void:
 	manager.release(key)
 	var entry: Dictionary = manager._cache[key]
@@ -298,3 +294,7 @@ func _rejoin_keeps_expiry(manager: GSAvatarManager, key: String, nothing: GSAvat
 	var _rejoined: GSResult = await manager.resolve(key, nothing)
 	manager.release(key)
 	h._check(int(manager._cache[key]["expires_at"]) == expiry, "leaving again does not restart a running expiry")
+
+
+## The backbone protocol, served from a dictionary: offline, but [GSAvatarStoreBackbone] is where a wrong PATH or status code is silent and total.
+## Extends [GSHttp] (typed on the store) and overrides [method request] alone, so get_json/put_json keep the real JSON parsing.
