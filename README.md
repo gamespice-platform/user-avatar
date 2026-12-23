@@ -54,7 +54,7 @@ Validation answers four questions from ids alone: does the slot exist, does the 
 | `GSAvatarBuilder` | Plan (pure) and apply (touches nodes). | Works |
 | `GSAvatarSync` | Bit-packed wire format and the back end endpoints. | Works |
 | `GSAvatarStore` | Where documents live: memory, JSON files or a back end. | Works |
-| `GSAvatarActions`, `GSAvatarActionInput` | A player's equipped emotes, poses and gestures, a starter set, and the keys (`,` `;` `/` by default, rebindable) and console commands that play them. | Works |
+| `GSAvatarActions`, `GSAvatarActionInput` | A player's equipped emotes, poses and gestures, a starter set, and the keys (`,` `'` `/` by default, rebindable) and console commands that play them. | Works |
 | `GSAvatarContentCache` | Uploaded avatar and action GLBs, kept by content id after a size and hash check. | Works |
 | `GSAvatarManager` | Resolve, conform, validate, publish, cache, rate-limit. | Works |
 

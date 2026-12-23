@@ -87,8 +87,8 @@ func _test_action_input() -> void:
 	InputMap.erase_action(GSAvatarActionInput.ACTION_POSE)
 	GSAvatarActionInput.ensure_actions()
 	pose_events = InputMap.action_get_events(GSAvatarActionInput.ACTION_POSE)
-	h._check(pose_events.size() == 1 and (pose_events[0] as InputEventKey).physical_keycode == KEY_SEMICOLON,
-		"the pose key defaults to semicolon, clear of the team menu's period")
+	h._check(pose_events.size() == 1 and (pose_events[0] as InputEventKey).physical_keycode == KEY_APOSTROPHE,
+		"the pose key defaults to the apostrophe, clear of the team menu and the workbench")
 	InputMap.action_erase_events(GSAvatarActionInput.ACTION_POSE)
 	InputMap.action_add_event(GSAvatarActionInput.ACTION_POSE, p)
 

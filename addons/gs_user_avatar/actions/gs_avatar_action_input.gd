@@ -1,7 +1,7 @@
 class_name GSAvatarActionInput
 extends Node
 
-## The emote, pose and gesture keys (`,` `.` `/` by default) and console commands. Each press asks for
+## The emote, pose and gesture keys (`,` `'` `/` by default) and console commands. Each press asks for
 ## the next equipped action of that kind; the game plays it from [signal action_requested].
 
 const CHANNEL := "avatar.actions"
@@ -10,10 +10,10 @@ const ACTION_EMOTE := &"gs_avatar_emote"
 const ACTION_POSE := &"gs_avatar_pose"
 const ACTION_GESTURE := &"gs_avatar_gesture"
 
-## Kind to input action and default physical key; the site shows the same keys. Pose is Semicolon, not Period, which games use for a team menu.
+## Kind to input action and default physical key; the same defaults as GameSpice Menu's rows. Pose is the apostrophe: games use Period for a team menu, and GameSpice Game's workbench takes the semicolon.
 const BINDINGS := {
 	GSAvatarActions.EMOTE: {"action": ACTION_EMOTE, "key": KEY_COMMA},
-	GSAvatarActions.POSE: {"action": ACTION_POSE, "key": KEY_SEMICOLON},
+	GSAvatarActions.POSE: {"action": ACTION_POSE, "key": KEY_APOSTROPHE},
 	GSAvatarActions.GESTURE: {"action": ACTION_GESTURE, "key": KEY_SLASH},
 }
 
