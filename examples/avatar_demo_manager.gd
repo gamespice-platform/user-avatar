@@ -75,12 +75,13 @@ func _test_manager() -> void:
 		"using the default"
 	)
 
-	manager.clear_cache()
+	# No clear_cache: the default a failed read handed out must not have been kept.
 	var recovered: GSResult = await manager.resolve(key, nothing)
 	h._check(
 		recovered.ok and (recovered.value as GSAvatar).digest() == mine.digest(),
 		"and the stored avatar is intact once the store recovers"
 	)
+	await _rejoin_keeps_expiry(manager, key, nothing)
 
 	# A client in the editor publishes on every slider drag.
 	var limited := false
@@ -287,3 +288,13 @@ func _test_manager_entitlements() -> void:
 
 ## The backbone protocol, served from a dictionary: offline, but [GSAvatarStoreBackbone] is where a wrong PATH or status code is silent and total.
 ## Extends [GSHttp] (typed on the store) and overrides [method request] alone, so get_json/put_json keep the real JSON parsing.
+
+
+func _rejoin_keeps_expiry(manager: GSAvatarManager, key: String, nothing: GSAvatarEntitlements) -> void:
+	manager.release(key)
+	var entry: Dictionary = manager._cache[key]
+	entry["expires_at"] = int(entry["expires_at"]) - 1000
+	var expiry := int(entry["expires_at"])
+	var _rejoined: GSResult = await manager.resolve(key, nothing)
+	manager.release(key)
+	h._check(int(manager._cache[key]["expires_at"]) == expiry, "leaving again does not restart a running expiry")

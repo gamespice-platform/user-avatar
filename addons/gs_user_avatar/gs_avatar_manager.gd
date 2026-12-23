@@ -209,7 +209,7 @@ func resolve(
 			"could not read an avatar; using the default",
 			{"key": user_key, "error": str(fetched.error)}
 		)
-		return _default_for(user_key)
+		return _default_for(user_key, false)
 
 	var avatar: GSAvatar = fetched.value
 
@@ -276,7 +276,8 @@ func resolve(
 	return GSResult.success(avatar)
 
 
-func _default_for(user_key: String) -> GSResult:
+## [param remember] false after a failed read: the player's own avatar may be there on the next resolve.
+func _default_for(user_key: String, remember: bool = true) -> GSResult:
 	var avatar := schema.default_avatar()
 
 	if default_avatar_fn.is_valid():
@@ -294,7 +295,8 @@ func _default_for(user_key: String) -> GSResult:
 				"why": str(schema.validate(chosen).error) if chosen is GSAvatar else "not a GSAvatar",
 			})
 
-	_remember(user_key, avatar, true)
+	if remember:
+		_remember(user_key, avatar, true)
 	avatar_resolved.emit(user_key, avatar)
 	return GSResult.success(avatar)
 
@@ -426,12 +428,15 @@ func _evict_if_needed() -> void:
 		dropped += 1
 
 
-## Marks a player as gone, starting their cache expiry.
+## Marks a player as gone, starting their cache expiry. An expiry already running is kept, so somebody who
+## keeps reconnecting to see the avatar they changed on the site is not held on the old one.
 func release(user_key: String) -> void:
 	if not _cache.has(user_key):
 		return
 
 	var entry: Dictionary = _cache[user_key]
+	if not bool(entry["active"]):
+		return
 	entry["active"] = false
 	entry["expires_at"] = Time.get_ticks_msec() + int(config.cache_ttl_sec * 1000.0)
 
