@@ -4,6 +4,14 @@ Player avatars as data, so a dedicated server can check one without ever loading
 
 This is a GameSpice addon, MIT, built with Claude Code, tested headless with `examples/avatar_demo.tscn`. The games in [Zee's Games](https://zeesgames.com) are built on GameSpice addons and run on live servers, and avatars are validated by this code there. Bug reports go to the [issue tracker](https://github.com/gamespice-platform/user-avatar/issues).
 
+## What it looks like
+
+The bundled default base, TMC Blocky (CC0), from its own preview renderer. These are not in-game captures.
+
+![Four Blocky outfits](https://raw.githubusercontent.com/gamespice-platform/user-avatar/main/assets/blocky/previews/outfits.png)
+
+![The twenty Blocky heads](https://raw.githubusercontent.com/gamespice-platform/user-avatar/main/assets/blocky/previews/heads.png)
+
 ## Install / Getting started
 
 1. Get [Godot 4.7](https://godotengine.org/download).
