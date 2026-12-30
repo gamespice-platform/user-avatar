@@ -1,3 +1,5 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 # Integration
 
 How a player's avatar is resolved, stored on the backbone, exported for the web editor and built into nodes, and how this addon meets the others without importing any. The document itself is [document.md](document.md).

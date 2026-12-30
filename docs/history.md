@@ -1,3 +1,5 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 # History
 
 This addon's reasoning is almost all current and lives in [document.md](document.md) and [integration.md](integration.md). The failures worth recognising:

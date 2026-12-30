@@ -100,6 +100,7 @@ Import the project once, then run `examples/avatar_demo.tscn` headless with Godo
 - [`docs/document.md`](docs/document.md): The avatar document.
 - [`docs/history.md`](docs/history.md): History.
 - [`docs/integration.md`](docs/integration.md): Integration.
+- [`docs/blocky-base.md`](docs/blocky-base.md): The default avatar base, rigProfile humanoid-blocky-v1, derived from Kenney's Blocky Characters (CC0, https://kenney.nl/assets/blocky-characters).
 
 ## Used by
 

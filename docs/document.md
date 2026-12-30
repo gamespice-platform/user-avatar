@@ -1,3 +1,5 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 # The avatar document
 
 What an avatar is, how a server decides it is legal without the art, and the rules that keep it bounded and comparable. How it is resolved, stored and delivered is [integration.md](integration.md).
