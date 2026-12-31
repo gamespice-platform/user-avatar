@@ -1,5 +1,5 @@
 class_name GSAvatarActionInput
-extends Node
+extends GSSimAvatarActionNode
 
 ## The emote, pose and gesture keys (`,` `'` `/` by default) and console commands. Each press asks for
 ## the next equipped action of that kind; the game plays it from [signal action_requested].
@@ -36,17 +36,6 @@ static func ensure_actions() -> void:
 		var key := InputEventKey.new()
 		key.physical_keycode = BINDINGS[kind]["key"]
 		InputMap.action_add_event(action, key)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not enabled or event.is_echo():
-		return
-	for kind: StringName in BINDINGS:
-		var action: StringName = BINDINGS[kind]["action"]
-		if InputMap.has_action(action) and event.is_action_pressed(action):
-			request(kind)
-			get_viewport().set_input_as_handled()
-			return
 
 
 ## Plays the next equipped action of [param kind], or the one named [param id]. Empty when there
