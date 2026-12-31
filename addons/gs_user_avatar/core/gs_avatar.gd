@@ -105,19 +105,10 @@ static func quantise(colour: Color) -> Color:
 	)
 
 
+## Sorted by text so equal content serialises identically and the digest matches the site's: StringName order is
+## intern order, which differs between machines. See docs/history.md.
 func filled_slots() -> Array[StringName]:
-	var out: Array[StringName] = []
-
-	for slot in parts:
-		var name := StringName(str(slot))
-		if part_in(name) != &"":
-			out.append(name)
-
-	# Sorted so equal content serialises identically; the digest depends on it.
-	# By text, never sort(): Godot orders StringNames by intern order, so digests disagreed with the
-	# site's (which sorts by text) and clients re-fetched every avatar. See docs/history.md.
-	out.sort_custom(func(x: StringName, y: StringName) -> bool: return String(x) < String(y))
-	return out
+	return GSSimAvatarDocument.filled_slots(self)
 
 
 ## Structural checks that need no schema: shape, bounds, and nothing else.
@@ -230,19 +221,7 @@ static func _is_safe_id(id: String) -> bool:
 ## A profile carries this instead of the avatar, so a scoreboard fetches only what it lacks.
 ## Depends on the sorted slot order and quantised colours so two machines agree.
 func digest() -> String:
-	var parts_out := PackedStringArray()
-
-	for slot in filled_slots():
-		var channels := PackedStringArray()
-		var list: Array = colours.get(slot, [])
-
-		for colour in list:
-			channels.append((colour as Color).to_html(false))
-
-		parts_out.append("%s=%s:%s" % [slot, part_in(slot), ",".join(channels)])
-
-	var canonical := "%s|%d|%s" % [schema_id, version, ";".join(parts_out)]
-	return GSHash.sha256_text(canonical).substr(0, 16)
+	return GSSimAvatarDocument.digest(self)
 
 
 func equals(other: GSAvatar) -> bool:

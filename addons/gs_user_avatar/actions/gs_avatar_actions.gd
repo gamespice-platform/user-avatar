@@ -167,14 +167,7 @@ func equipped(kind: StringName) -> Array:
 ## The entry the key plays now, advancing so the next press plays the one after. Empty when
 ## nothing of that kind is equipped.
 func next(kind: StringName) -> Dictionary:
-	if not allows(kind):
-		return {}
-	var list: Array = _equipped.get(kind, [])
-	if list.is_empty():
-		return {}
-	var i: int = _cursor[kind] % list.size()
-	_cursor[kind] = i + 1
-	return list[i]
+	return GSSimAvatarActionNode.next_entry(self, kind)
 
 
 ## An equipped entry of [param kind] by id, else the built-in of that id and kind; empty if neither.
