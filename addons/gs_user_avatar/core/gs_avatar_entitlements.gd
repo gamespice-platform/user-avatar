@@ -47,6 +47,7 @@ func count() -> int:
 	return owned.size()
 
 
+# hot-script: rules runs when a figure or look is built or changes. Per-tick work here: WRITE IT IN RUST.
 func to_list() -> Array[StringName]:
 	var out: Array[StringName] = []
 

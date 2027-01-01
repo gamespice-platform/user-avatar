@@ -30,6 +30,7 @@ extends Resource
 @export var attach_to: StringName = &""
 
 
+# hot-script: rules runs when a figure or look is built or changes. Per-tick work here: WRITE IT IN RUST.
 static func make(
 	p_id: StringName,
 	p_required: bool = false,

@@ -108,6 +108,7 @@ func _resolve_uncached(part: GSAvatarPart) -> String:
 
 ## The part actually used for a slot, walking the fallback chain.
 ## The chain is bounded: parts naming each other as fallbacks is an authoring mistake that would otherwise hang the renderer.
+# hot-script: rules runs when a figure or look is built or changes. Per-tick work here: WRITE IT IN RUST.
 func resolve_with_fallback(
 	part: GSAvatarPart,
 	schema: GSAvatarSchema,
