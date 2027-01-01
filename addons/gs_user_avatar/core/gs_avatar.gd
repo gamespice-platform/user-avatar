@@ -35,6 +35,7 @@ const MAX_CHANNELS := 3
 @export var colours: Dictionary = {}
 
 
+# hot-script: rules runs once at load or setup: builds a document when a player joins or a look is chosen. Per-tick work here: WRITE IT IN RUST.
 static func make(p_schema_id: StringName) -> GSAvatar:
 	var a := GSAvatar.new()
 	a.schema_id = p_schema_id
@@ -46,10 +47,12 @@ func part_in(slot: StringName) -> StringName:
 	return found if found is StringName else StringName(str(found))
 
 
+# hot-script: rules runs on an event: fc_team_bodies.is_explicit asks once per player and document. Per-tick work here: WRITE IT IN RUST.
 func has_slot(slot: StringName) -> bool:
 	return parts.has(slot) and part_in(slot) != &""
 
 
+# hot-script: rules runs on an event: a document being built or edited, once per join or edit. Per-tick work here: WRITE IT IN RUST.
 func set_part(slot: StringName, part: StringName) -> void:
 	if part == &"":
 		parts.erase(slot)
@@ -96,6 +99,7 @@ func set_colour(slot: StringName, channel: int, colour: Color) -> GSResult:
 
 ## Rounds a colour to what the wire format carries: 8 bits per component, no alpha.
 ## Alpha is dropped: a transparent avatar would be harder to see, like an invisible one.
+# hot-script: rules runs on an event: set_colour only, when a document is built or edited. Per-tick work here: WRITE IT IN RUST.
 static func quantise(colour: Color) -> Color:
 	return Color(
 		roundf(clampf(colour.r, 0.0, 1.0) * 255.0) / 255.0,
