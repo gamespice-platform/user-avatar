@@ -42,6 +42,7 @@ static func make(p_schema_id: StringName) -> GSAvatar:
 	return a
 
 
+# hot-script: hook asked by gs-sim only where a game overrides it. Per-tick work here: WRITE IT IN RUST.
 func part_in(slot: StringName) -> StringName:
 	var found: Variant = parts.get(slot, &"")
 	return found if found is StringName else StringName(str(found))
@@ -78,6 +79,7 @@ func colour_of(slot: StringName, channel: int) -> Color:
 
 ## Sets one colour channel, quantised to 8 bits per component.
 ## Quantised here rather than on the wire so a document is byte-identical wherever it was built.
+# hot-script: rules runs at load, on an event or for tools. Per-tick work here: WRITE IT IN RUST.
 func set_colour(slot: StringName, channel: int, colour: Color) -> GSResult:
 	if channel < 0 or channel >= MAX_CHANNELS:
 		return GSResult.fail(
