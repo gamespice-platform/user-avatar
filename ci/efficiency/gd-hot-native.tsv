@@ -54,13 +54,9 @@ addons/gs_user_avatar/core/gs_avatar.gd::digest::hot_gdscript	1
 addons/gs_user_avatar/core/gs_avatar.gd::duplicate_avatar::hot_gdscript	2
 addons/gs_user_avatar/core/gs_avatar.gd::equals::hot_gdscript	1
 addons/gs_user_avatar/core/gs_avatar.gd::filled_slots::hot_gdscript	1
-addons/gs_user_avatar/core/gs_avatar.gd::has_slot::hot_gdscript	1
-addons/gs_user_avatar/core/gs_avatar.gd::make::hot_gdscript	3
 addons/gs_user_avatar/core/gs_avatar.gd::migrate::hot_gdscript	8
 addons/gs_user_avatar/core/gs_avatar.gd::part_in::hot_gdscript	2
-addons/gs_user_avatar/core/gs_avatar.gd::quantise::hot_gdscript	6
 addons/gs_user_avatar/core/gs_avatar.gd::set_colour::hot_gdscript	12
-addons/gs_user_avatar/core/gs_avatar.gd::set_part::hot_gdscript	5
 addons/gs_user_avatar/core/gs_avatar_entitlements.gd::count::hot_gdscript	1
 addons/gs_user_avatar/core/gs_avatar_entitlements.gd::everything::hot_gdscript	3
 addons/gs_user_avatar/core/gs_avatar_entitlements.gd::grant::hot_gdscript	1
