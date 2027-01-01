@@ -38,6 +38,7 @@ class Step extends RefCounted:
 
 ## Works out what to build, touching no nodes.
 ## Slots hidden by another slot's [member GSAvatarSlot.hides] are dropped here so a caller counting steps sees what will appear.
+# hot-script: rules runs when a figure or look is built or changes. Per-tick work here: WRITE IT IN RUST.
 static func plan(
 	avatar: GSAvatar,
 	schema: GSAvatarSchema,
@@ -97,6 +98,7 @@ static func plan(
 ## Builds the plan under [param rig].
 ## Every slot's node is cleared and rebuilt, so applying a second avatar to a rig is well defined (the editor does it several times a second).
 ## Returns how many slots were shown; missing content contributes the placeholder if one is supplied.
+# hot-script: rules runs when a figure or look is built or changes. Per-tick work here: WRITE IT IN RUST.
 static func apply(
 	steps: Array[Step],
 	rig: Node3D,

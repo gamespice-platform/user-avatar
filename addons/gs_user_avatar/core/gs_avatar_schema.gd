@@ -83,6 +83,7 @@ func parts_for(slot_id: StringName) -> Array:
 
 
 ## Parts an editor should offer: fits the slot, not retired, and the player has it.
+# hot-script: rules runs when a figure or look is built or changes. Per-tick work here: WRITE IT IN RUST.
 func choices_for(
 	slot_id: StringName,
 	entitlements: GSAvatarEntitlements
@@ -281,6 +282,7 @@ func validate(
 ## Repairs a document instead of refusing it, and reports what changed.
 ## So a schema change does not break every saved avatar: unknown slots and parts are dropped, missing required slots take their default, lost entitlements fall back.
 ## Returns the changes so a caller can tell the player.
+# hot-script: rules runs when a figure or look is built or changes. Per-tick work here: WRITE IT IN RUST.
 func conform(
 	avatar: GSAvatar,
 	entitlements: GSAvatarEntitlements = null

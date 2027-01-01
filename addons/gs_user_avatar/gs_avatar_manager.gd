@@ -183,6 +183,7 @@ func is_ready() -> bool:
 
 ## The avatar a player should be shown as.
 ## Conforms a stored document when the config allows, and falls back to the schema default rather than nothing: a player must be visible.
+# hot-script: rules runs when a figure or look is built or changes. Per-tick work here: WRITE IT IN RUST.
 func resolve(
 	user_key: String,
 	entitlements: GSAvatarEntitlements = null
@@ -303,6 +304,7 @@ func _default_for(user_key: String, remember: bool = true) -> GSResult:
 
 ## Accepts an avatar from a player, or refuses it with a reason.
 ## The trust boundary: structure, schema and entitlements are all checked before anything is stored, and none loads an asset.
+# hot-script: rules runs when a figure or look is built or changes. Per-tick work here: WRITE IT IN RUST.
 func publish(
 	user_key: String,
 	avatar: GSAvatar,

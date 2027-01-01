@@ -21,6 +21,7 @@ const COLOUR_BITS := 8
 
 ## Packs an avatar as indices into [param schema].
 ## Both peers hold the same schema (it is content); a mismatch is caught by the digest [method write] emits, not a plausible wrong avatar.
+# hot-script: rules runs when a figure or look is built or changes. Per-tick work here: WRITE IT IN RUST.
 static func write(
 	avatar: GSAvatar,
 	schema: GSAvatarSchema,
@@ -153,6 +154,7 @@ static func estimated_bits(slots: int) -> int:
 
 ## Fetches a player's avatar over the open HTTP protocol.
 ## [param http] is a [GSHttp], a parameter so a caller can share one client, retry policy and pool across backbone calls.
+# hot-script: rules runs when a figure or look is built or changes. Per-tick work here: WRITE IT IN RUST.
 static func fetch(
 	http: GSHttp,
 	user_key: String,
@@ -232,6 +234,7 @@ static func fetch_wearables(http: GSHttp, user_key: String, headers: Dictionary 
 ## Publishes a player's avatar.
 ## The backbone validates too: neither a client nor a server acting for a player is the authority.
 ## [param extra] is merged into the body: replay fields (Unix-SECONDS `ts`, random `nonce`), not part of the document.
+# hot-script: rules runs when a figure or look is built or changes. Per-tick work here: WRITE IT IN RUST.
 static func publish(
 	http: GSHttp,
 	user_key: String,
