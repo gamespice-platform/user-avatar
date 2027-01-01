@@ -144,6 +144,7 @@ static func read(schema: GSAvatarSchema, reader: Variant) -> GSResult:
 
 
 ## Bits a document of [param slots] slots costs, worst case.
+# hot-script: rules runs once per network variable. Per-tick work here: WRITE IT IN RUST.
 static func estimated_bits(slots: int) -> int:
 	return COUNT_BITS + slots * (
 		INDEX_BITS * 2 + 2 + GSAvatar.MAX_CHANNELS * COLOUR_BITS * 3
