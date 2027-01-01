@@ -16,8 +16,7 @@ addons/gs_user_avatar/actions/gs_avatar_actions.gd::equipped::untyped_array	1
 addons/gs_user_avatar/actions/gs_avatar_actions.gd::files::alloc	3
 addons/gs_user_avatar/actions/gs_avatar_actions.gd::find::alloc	2
 addons/gs_user_avatar/actions/gs_avatar_actions.gd::find::untyped_array	1
-addons/gs_user_avatar/actions/gs_avatar_actions.gd::next::alloc	3
-addons/gs_user_avatar/actions/gs_avatar_actions.gd::next::untyped_array	2
+addons/gs_user_avatar/actions/gs_avatar_actions.gd::next::untyped_array	1
 addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::<members>::untyped_array	1
 addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::_list::alloc	1
 addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::_list::untyped_array	1
@@ -25,8 +24,8 @@ addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::_refuse::string_build	
 addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::_verify::alloc	1
 addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::check_glb::alloc	2
 addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::check_glb::dynamic_call	4
-addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::check_glb::string_build	3
-addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::check_glb::untyped_array	3
+addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::check_glb::string_build	2
+addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::check_glb::untyped_array	1
 addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::describe::untyped_array	1
 addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::has::untyped_array	1
 addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::path_for::string_build	1
@@ -68,11 +67,6 @@ addons/gs_user_avatar/catalogue/gs_avatar_catalogue.gd::pending::string_build	1
 addons/gs_user_avatar/core/gs_avatar.gd::<members>::untyped_array	2
 addons/gs_user_avatar/core/gs_avatar.gd::colour_of::alloc	1
 addons/gs_user_avatar/core/gs_avatar.gd::describe::untyped_array	1
-addons/gs_user_avatar/core/gs_avatar.gd::digest::alloc	1
-addons/gs_user_avatar/core/gs_avatar.gd::digest::string_build	2
-addons/gs_user_avatar/core/gs_avatar.gd::digest::untyped_array	1
-addons/gs_user_avatar/core/gs_avatar.gd::filled_slots::alloc	2
-addons/gs_user_avatar/core/gs_avatar.gd::filled_slots::string_build	1
 addons/gs_user_avatar/core/gs_avatar.gd::from_dict::untyped_array	2
 addons/gs_user_avatar/core/gs_avatar.gd::migrate::string_build	1
 addons/gs_user_avatar/core/gs_avatar.gd::part_in::alloc	1

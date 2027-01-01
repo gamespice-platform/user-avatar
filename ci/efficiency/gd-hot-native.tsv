@@ -1,7 +1,6 @@
 # gd-native
 # Baselines only shrink: scripts/<gate> --update lowers or drops entries and refuses to add.
 addons/gs_user_avatar/actions/gs_avatar_action_input.gd::_console::hot_gdscript	4
-addons/gs_user_avatar/actions/gs_avatar_action_input.gd::_unhandled_input::hot_gdscript	8
 addons/gs_user_avatar/actions/gs_avatar_action_input.gd::ensure_actions::hot_gdscript	8
 addons/gs_user_avatar/actions/gs_avatar_action_input.gd::request::hot_gdscript	8
 addons/gs_user_avatar/actions/gs_avatar_actions.gd::_apply_rules::hot_gdscript	5
@@ -13,7 +12,7 @@ addons/gs_user_avatar/actions/gs_avatar_actions.gd::defaults::hot_gdscript	5
 addons/gs_user_avatar/actions/gs_avatar_actions.gd::equipped::hot_gdscript	1
 addons/gs_user_avatar/actions/gs_avatar_actions.gd::files::hot_gdscript	9
 addons/gs_user_avatar/actions/gs_avatar_actions.gd::find::hot_gdscript	7
-addons/gs_user_avatar/actions/gs_avatar_actions.gd::next::hot_gdscript	8
+addons/gs_user_avatar/actions/gs_avatar_actions.gd::next::hot_gdscript	1
 addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::_be32::hot_gdscript	1
 addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::_check_images::hot_gdscript	26
 addons/gs_user_avatar/actions/gs_avatar_content_cache.gd::_image_side::hot_gdscript	13
@@ -51,10 +50,10 @@ addons/gs_user_avatar/catalogue/gs_avatar_catalogue.gd::pending::hot_gdscript	5
 addons/gs_user_avatar/catalogue/gs_avatar_catalogue.gd::resolve::hot_gdscript	11
 addons/gs_user_avatar/core/gs_avatar.gd::_is_safe_id::hot_gdscript	15
 addons/gs_user_avatar/core/gs_avatar.gd::colour_of::hot_gdscript	4
-addons/gs_user_avatar/core/gs_avatar.gd::digest::hot_gdscript	9
+addons/gs_user_avatar/core/gs_avatar.gd::digest::hot_gdscript	1
 addons/gs_user_avatar/core/gs_avatar.gd::duplicate_avatar::hot_gdscript	2
 addons/gs_user_avatar/core/gs_avatar.gd::equals::hot_gdscript	1
-addons/gs_user_avatar/core/gs_avatar.gd::filled_slots::hot_gdscript	7
+addons/gs_user_avatar/core/gs_avatar.gd::filled_slots::hot_gdscript	1
 addons/gs_user_avatar/core/gs_avatar.gd::has_slot::hot_gdscript	1
 addons/gs_user_avatar/core/gs_avatar.gd::make::hot_gdscript	3
 addons/gs_user_avatar/core/gs_avatar.gd::migrate::hot_gdscript	8
