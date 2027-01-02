@@ -90,8 +90,10 @@ func set_colour(slot: StringName, channel: int, colour: Color) -> GSResult:
 
 	var list: Array = colours.get(slot, [])
 
-	while list.size() <= channel:
-		list.append(Color.WHITE)
+	var pad := PackedColorArray()
+	pad.resize(maxi(channel + 1 - list.size(), 0))
+	pad.fill(Color.WHITE)
+	list.append_array(pad)
 
 	list[channel] = quantise(colour)
 	colours[slot] = list
